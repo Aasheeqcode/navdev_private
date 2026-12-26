@@ -9,6 +9,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const color=await cover.evaluate(e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,text:e.innerText}));
   assert.equal(color.bg,'rgb(245, 239, 224)');assert.equal(color.fg,'rgb(11, 27, 63)');assert.equal(color.text,'NAVDEV');
   await p.screenshot({path:path.join(process.cwd(),'design','intro-logo-'+vp.width+'.png')});
+  await p.waitForFunction(()=>{const e=document.querySelector('#navdev-preloader span');return e&&+getComputedStyle(e).opacity<.98});
+  const dwell=await p.evaluate(()=>performance.now()-Number(document.documentElement.dataset.introStarted));assert(dwell>=1000,'wordmark faded too early: '+dwell);console.log('Minimum wordmark hold',vp.width,Math.round(dwell),'ms');
   await p.waitForFunction(()=>document.documentElement.dataset.intro==='photos');
   const seq=await p.waitForFunction(()=>{const figures=[...document.querySelectorAll('.collage-layer.active .collage-photo:not(.world-extra)')];const states=figures.map(e=>({opacity:+getComputedStyle(e).opacity,y:new DOMMatrix(getComputedStyle(e).transform).m42}));return states[0].opacity>.2&&states[6].opacity<.1?states:false});
   assert.equal(await p.locator('#home').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(245, 239, 224)');assert.equal(await p.locator('.collage-stage').evaluate(e=>getComputedStyle(e).overflow),'visible');console.log('Stagger on cream',vp.width,await seq.jsonValue());await p.screenshot({path:path.join(process.cwd(),'design','intro-photo-drop-'+vp.width+'.png')});
