@@ -1,0 +1,48 @@
+/* Open photo world: viewport and world are deliberately separate. */
+.collage-hero{--map-x:50%;--map-y:50%}
+.collage-hero .hero-top{align-items:center;gap:10px;top:15px}
+.collage-hero .collage-stage{pointer-events:auto;overflow:hidden;touch-action:pan-y;cursor:grab;outline-offset:5px;background:none}
+.collage-hero .collage-stage:focus-visible{outline:2px solid var(--focus)}
+.collage-hero .collage-stage[data-drag="touch-wait"]{cursor:auto}
+.collage-hero .collage-stage.is-dragging{cursor:grabbing}
+.collage-hero .collage-world{position:absolute;inset:0;overflow:visible;isolation:isolate;pointer-events:none;will-change:transform;user-select:none}
+.collage-hero .collage-world .collage-photo{pointer-events:none;user-select:none;transition:none}
+.collage-hero .collage-world .collage-photo img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.collage-hero .hero-copy{pointer-events:none}
+.collage-hero .hero-copy .button{pointer-events:auto}
+.collage-hero .collage-world .world-extra{left:var(--tile-left);top:var(--tile-top);width:var(--tile-width);height:var(--tile-height);z-index:2;transform:rotate(var(--rot))}
+.collage-hero .collage-world .world-extra img{object-position:center}
+.collage-hero .world-ghost{position:absolute;font-family:var(--display);font-size:clamp(100px,21vw,300px);font-weight:600;letter-spacing:-.08em;line-height:.78;color:var(--tone-ffffff06);white-space:nowrap;pointer-events:none}
+.collage-hero .world-ghost-left{left:-86%;top:4%}
+.collage-hero .world-ghost-right{left:102%;top:8%}
+.collage-hero .world-ghost-above{left:8%;top:-93%}
+.collage-hero .world-ghost-below{left:7%;top:111%}
+.world-controls,.world-hint{display:flex;align-items:center;gap:10px}
+.world-controls button,.world-toggle{color:var(--cream);background:var(--navy);border:1px solid var(--cream-a38);padding:7px 12px;min-height:42px;font-size:12px;font-weight:550;cursor:pointer}
+.world-controls button:hover,.world-toggle:hover{border-color:var(--accent-soft)}
+.world-map{width:68px;height:44px;position:relative;display:block;border:1px solid var(--cream-a38);background:linear-gradient(90deg,transparent 33%,var(--cream-a15) 34%,transparent 35%,transparent 65%,var(--cream-a15) 66%,transparent 67%),linear-gradient(0deg,transparent 33%,var(--cream-a15) 34%,transparent 35%,transparent 65%,var(--cream-a15) 66%,transparent 67%);flex:none}
+.world-map span{position:absolute;width:18px;height:12px;left:clamp(10px,var(--map-x),calc(100% - 10px));top:clamp(7px,var(--map-y),calc(100% - 7px));border:1px solid var(--accent-soft);background:var(--navy);transform:translate(-50%,-50%)}
+.world-toggle,.touch-world-hint{display:none}
+.desktop-world-hint{font-size:13px;color:var(--cream)}
+@media(pointer:coarse){
+ .world-toggle,.touch-world-hint{display:inline-flex}
+ .desktop-world-hint{display:none}
+ .collage-hero .collage-stage.touch-exploring{touch-action:none}
+}
+@media(max-width:810px){
+ .collage-hero .hero-top{top:auto;padding:14px 0 8px;min-height:55px}
+ .world-controls,.world-hint{gap:6px}
+ .world-controls button,.world-toggle{padding-inline:10px;min-height:40px;font-size:11px}
+ .world-map{width:46px;height:36px}
+ .world-map span{width:14px;height:10px}
+ .touch-world-hint{font-size:11px;max-width:95px;line-height:1.3}
+ .desktop-world-hint{font-size:12px}
+}
+@media(max-width:380px){.world-map{display:none}}
+@media(prefers-reduced-motion:reduce){.collage-hero .collage-world{will-change:auto}.collage-hero .collage-stage{transform:none!important}}
+
+/* Once photographs pass behind the pinned headline, keep its contrast stable. */
+.collage-hero .hero-copy::before{content:"";position:absolute;inset:-20px -40px -18px -30px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--navy-ae0,var(--navy)) 0%,var(--navy-ae0,var(--navy)) 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent,var(--ink) 13%,var(--ink) 87%,transparent);opacity:0;transition:opacity .25s ease}
+.collage-hero.world-panned .hero-copy::before{opacity:1}
+@media(max-width:810px){.collage-hero.world-panned .hero-copy::before{opacity:0}}
+@media(prefers-reduced-motion:reduce){.collage-hero .hero-copy::before{transition:none}}

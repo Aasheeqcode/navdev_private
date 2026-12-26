@@ -1,0 +1,59 @@
+/* Full-canvas editorial collage. Existing NavDev photographic assets only. */
+.collage-hero{padding-bottom:0}
+.collage-hero .nav-shell{max-width:1600px}
+.collage-hero .hero-masthead{min-height:max(680px,calc(100svh - 92px));max-width:1500px;justify-content:flex-end}
+.collage-hero .hero-top{top:24px;z-index:7}
+.collage-hero .collage-stage{inset:52px 0 112px;transform-origin:50% 50%;background:linear-gradient(90deg,transparent 49.9%,var(--cream-a15) 50%,transparent 50.1%)}
+.collage-hero .ghost-word{inset:0 auto auto 2%;font-size:clamp(110px,20.5vw,320px);line-height:.79;letter-spacing:-.085em;color:var(--tone-ffffff06);transform:none}
+.collage-hero .collage-photo{transform:rotate(var(--rot));transition:none;box-shadow:0 16px 34px var(--tone-0004);will-change:transform}
+.collage-hero .collage-photo img{width:100%;height:100%;object-fit:cover}
+.collage-hero .collage-layer .collage-photo.photo-0{left:51%;top:14%;width:19.5%;height:54%;--rot:-3deg;z-index:4}
+.collage-hero .collage-layer .collage-photo.photo-1{left:76%;top:1%;width:23%;height:33%;--rot:2deg;z-index:2}
+.collage-hero .collage-layer .collage-photo.photo-2{left:72%;top:48%;width:23%;height:43%;--rot:-3deg;z-index:5}
+.collage-hero .collage-layer .collage-photo.photo-3{left:2%;top:1%;width:19%;height:32%;--rot:-2deg;z-index:2}
+.collage-hero .collage-layer .collage-photo.photo-4{left:26%;top:8%;width:14%;height:24%;--rot:3deg;z-index:3}
+.collage-hero .collage-layer .collage-photo.photo-5{left:42%;top:1%;width:10%;height:21%;--rot:-4deg;z-index:2}
+.collage-hero .collage-layer .collage-photo.photo-6{left:55%;top:76%;width:14%;height:22%;--rot:4deg;z-index:3}
+.collage-hero .collage-layer .photo-6 img{object-position:72% center}
+.collage-hero .collage-layer:not(.class) .photo-0{object-position:center}
+.collage-hero .collage-photo figcaption{bottom:9px;left:9px;padding:5px 8px;border:0;font-size:11px}
+.collage-hero .collage-index{right:1.1%;bottom:2%;font-size:58px}
+.collage-hero .collage-registration{position:absolute;left:44%;top:48%;color:var(--accent-soft);opacity:.55;font-family:var(--body-font);font-size:40px;line-height:1;transform:rotate(18deg)}
+.collage-hero .hero-copy{margin-top:auto;margin-bottom:26px;padding:0;width:min(52%,680px);max-width:680px;z-index:6;animation:none}
+.collage-hero .hero-copy h1{margin-top:0;font-size:clamp(58px,6.65vw,96px);line-height:.97;letter-spacing:-.055em;text-wrap:balance}
+.collage-hero .hero-desc{max-width:480px;margin:18px 0 22px}
+.collage-hero .hero-footer{padding-top:18px;padding-bottom:22px;z-index:8}
+.collage-layer.active .photo-3{view-transition-name:navdev-photo-four}
+.collage-layer.active .photo-4{view-transition-name:navdev-photo-five}
+.collage-layer.active .photo-5{view-transition-name:navdev-photo-six}
+.collage-layer.active .photo-6{view-transition-name:navdev-photo-seven}
+::view-transition-group(navdev-photo-four),::view-transition-group(navdev-photo-five),::view-transition-group(navdev-photo-six),::view-transition-group(navdev-photo-seven){animation-duration:620ms;animation-timing-function:var(--motion-ease)}
+@media(max-width:1100px) and (min-width:811px){
+ .collage-hero .hero-masthead{min-height:max(665px,calc(100svh - 92px))}
+ .collage-hero .hero-copy{width:52%}
+ .collage-hero .hero-copy h1{font-size:clamp(53px,6.5vw,76px)}
+ .collage-hero .collage-layer .collage-photo.photo-0{left:53%;width:20%}
+ .collage-hero .collage-layer .collage-photo.photo-6{left:56%;width:15%}
+}
+@media(max-width:810px){
+ .collage-hero{padding-top:14px}
+ .collage-hero .hero-masthead{min-height:unset;display:grid;grid-template-rows:auto auto auto auto;gap:0}
+ .collage-hero .hero-top{grid-row:1;top:auto;padding:22px 0 10px}
+ .collage-hero .collage-stage{position:relative;grid-row:2;inset:auto;height:clamp(305px,65vw,430px);margin:0 -10px 0;overflow:visible;background:none}
+ .collage-hero .ghost-word{font-size:clamp(132px,25vw,250px);inset:5% auto auto 0;line-height:.74}
+ .collage-hero .collage-layer .collage-photo.photo-0{left:15%;top:29%;width:36%;height:54%;--rot:-5deg}
+ .collage-hero .collage-layer .collage-photo.photo-1{left:55%;top:26%;width:43%;height:30%;--rot:3deg}
+ .collage-hero .collage-layer .collage-photo.photo-2{left:52%;top:60%;width:41%;height:34%;--rot:-3deg}
+ .collage-hero .collage-layer .collage-photo.photo-3{left:2%;top:2%;width:30%;height:27%;--rot:-3deg}
+ .collage-hero .collage-layer .collage-photo.photo-4{left:38%;top:4%;width:23%;height:22%;--rot:3deg}
+ .collage-hero .collage-layer .collage-photo.photo-5{left:68%;top:0%;width:28%;height:23%;--rot:-3deg}
+ .collage-hero .collage-layer .collage-photo.photo-6{left:1%;top:68%;width:19%;height:24%;--rot:4deg}
+ .collage-hero .collage-photo figcaption{font-size:9px;left:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 4px}
+ .collage-hero .collage-index{font-size:34px;right:2%;bottom:0}
+ .collage-hero .collage-registration{display:none}
+ .collage-hero .hero-copy{grid-row:3;width:100%;max-width:640px;padding:18px 0 0;margin:0 0 22px}
+ .collage-hero .hero-copy h1{font-size:clamp(46px,10vw,76px);max-width:640px;text-wrap:initial}
+ .collage-hero .hero-desc{margin:14px 0 16px}
+ .collage-hero .hero-footer{grid-row:4;align-items:flex-start;padding:16px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){.collage-hero .collage-photo{will-change:auto}.collage-hero .collage-stage{transform:none!important}}
