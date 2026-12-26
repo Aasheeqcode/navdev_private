@@ -13,3 +13,6 @@ Seven individually positioned photographs in each programme state, based on the 
 
 ## Open-world hero
 The photo collage is a bounded two-dimensional world, with seven initial photos and twenty-four surrounding tiles per programme. GSAP Draggable and InertiaPlugin move the actual world plane and preserve the pinned hero copy; ScrollTrigger scrubs photo depth independently. The miniature map tracks the current camera. Drag with mouse, or tap Explore and drag with touch. Arrow keys pan from the focused canvas; Home or Reset view returns to the opening composition. Touch mode exits to restore ordinary page scroll. Reduced-motion users can still pan directly, without inertia.
+
+## Section scroll choreography
+Programme panels now share a sticky top edge and incrementing z-index; the next panel covers the previous one. On short mobile viewports the stack is disabled so every detail stays readable. The pinned sports stage drops eight portraits from above, then scrub-turns a two-sided 3D sheet through all four sports without a page-turn button. Reduced motion displays four static spreads. News uses a native horizontally scrollable carousel whose card depth, tilt and arc follow the current centre item; it supports trackpad, touch, buttons and keyboard. All four effects were tested at 1440px and 390px.

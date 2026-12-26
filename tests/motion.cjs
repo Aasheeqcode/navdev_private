@@ -25,7 +25,7 @@ const root=process.cwd();
   await p.waitForFunction(()=>document.querySelector('h1').textContent.includes('Sport'));
   await p.locator('.hero-copy .button').click();assert.equal(await p.locator('select[name=programme]').inputValue(),'Sports');
   await p.locator('input[name=name]').fill('Demo');await p.locator('input[name=contact]').fill('demo@example.com');await p.getByRole('button',{name:/Request a Callback/}).click();assert.match(await p.locator('#contact p[role=status]').innerText(),/No message/);
-  await p.getByRole('button',{name:'Next sport'}).click();assert.equal(await p.locator('.book-info h3').innerText(),'Chess');
+  const catalogue=await p.locator('.catalogue-scene').evaluate(e=>({start:e.parentElement.getBoundingClientRect().top+scrollY-24,span:Math.round(innerHeight*3.3)}));await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),catalogue.start+catalogue.span*.47);await p.waitForFunction(()=>document.querySelector('.book-stack').dataset.page==='2');
   await p.locator('.hairline-study summary').click();
   const frame=p.frameLocator('iframe[title^="Four NavDev"]');
   await frame.locator('svg').first().waitFor({timeout:5000});
