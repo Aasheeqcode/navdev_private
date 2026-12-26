@@ -19,3 +19,8 @@ Programme panels now share a sticky top edge and incrementing z-index; the next 
 
 ## Catalogue entrance and parent stories refinement
 The athlete portraits now descend once when the stage enters the viewport, in a 700 ms power3 ease-out independent of further scrolling. The pinned book still follows scroll progress. Parent stories use native horizontal scrolling and automatic advance while visible, with pause, arrows, touch, keyboard and reduced-motion support.
+
+## Editorial closing and notebook finish
+Superr inspired the rounded full-width brand-colour closing panel, a spacious two-column navigation block, and oversized tonal wordmark. NavDev uses its own typography, existing in-page navigation and royal/navy/cream palette. Sports playbook retains its tested scroll turns and entrance timing, with a physical cover, paper edges and rounded sheet treatment. No third-party assets or code copied.
+
+The navigation keeps its original hero placement and turns into a fixed, rounded capsule after crossing the hero. Anchor offsets and pinned catalogue spacing account for the floating bar.

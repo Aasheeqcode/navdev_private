@@ -41,7 +41,7 @@ export function ScrollSportsBook({enquire}){
       el.dataset.barsLanding='waiting';
       ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:()=>landing.play()});
       const tl=gsap.timeline({scrollTrigger:{
-        trigger:el,start:'top top+=24',end:()=>'+='+Math.round(innerHeight*3.3),
+        trigger:el,start:()=>{const top=innerWidth<=810?84:96;el.dataset.pinTop=String(top);return 'top top+='+top},end:()=>'+='+Math.round(innerHeight*3.3),
         pin:true,pinSpacing:true,scrub:.45,invalidateOnRefresh:true,anticipatePin:1,
       }});
       tl.to(clock,{page:sports.length-1,duration:3.2,ease:'none',onUpdate:apply},0);

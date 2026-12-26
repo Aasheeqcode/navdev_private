@@ -1,0 +1,50 @@
+/* Superr-inspired closing panel: original NavDev typography, links and palette. */
+.navdev-footer{--footer-bg:var(--royal);--footer-pressed:color-mix(in srgb,var(--royal) 70%,var(--navy));position:relative;background:var(--footer-bg);color:var(--cream);border-radius:clamp(26px,4.2vw,62px) clamp(26px,4.2vw,62px) 0 0;padding:clamp(42px,5vw,76px) 0 32px;overflow:hidden;isolation:isolate}
+.footer-inner{width:100%;padding-inline:clamp(24px,3.4vw,56px);margin-inline:auto}
+.footer-lead{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.55fr) minmax(0,.67fr);align-items:start;gap:clamp(24px,4vw,76px)}
+.footer-lead h2{font-family:var(--display);font-size:clamp(32px,3.5vw,54px);font-weight:500;line-height:1.2;letter-spacing:-.035em;max-width:560px;margin:0;color:inherit}
+.footer-lead ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-lead a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:clamp(15px,1.45vw,20px);font-weight:550;text-decoration:none;text-underline-offset:5px}
+.navdev-footer a:hover{text-decoration:underline}
+.navdev-footer a:focus-visible{outline:2px solid var(--cream);outline-offset:5px}
+.footer-wordmark{margin-top:clamp(34px,5.4vw,86px);margin-inline:-1px;line-height:0;user-select:none;pointer-events:none;color:var(--footer-pressed)}
+.footer-wordmark svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 -2px 1px var(--navy-a44)) drop-shadow(0 2px 1px var(--cream-a15))}
+.footer-wordmark text{font-family:var(--body-font);font-size:280px;font-weight:800;letter-spacing:.015em;fill:currentColor}
+.footer-legal{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(12px,2vw,28px);font-size:14px;color:var(--cream)}
+.footer-legal a{min-height:44px;display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.footer-top span{font-size:20px;line-height:1}
+@media(max-width:810px){.footer-lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 20px}.footer-lead h2{grid-column:1/-1}.footer-break{display:none}.footer-wordmark{margin-top:48px}.footer-legal{font-size:12px;gap:7px 22px}.footer-legal>span{flex-basis:100%}.navdev-footer{padding-bottom:20px}}
+
+/* Real notebook finish: cover board, layered paper edges and a rounded sheet.
+   All scroll-driven geometry and the original 700ms athlete animation remain unchanged. */
+.scroll-catalogue .book-stack{border-radius:12px;background:var(--paper);box-shadow:0 0 0 6px var(--navy),0 7px 0 6px var(--navy),0 20px 40px var(--navy-a44)}
+.book-stack .book-base{border-radius:11px}
+.book-stack .book-base>.book-photo{border-radius:11px 0 0 11px}
+.book-stack .book-base>.book-info{border-radius:0 11px 11px 0}
+.book-stack .sheet-front{border-radius:0 11px 11px 0;box-shadow:inset 12px 0 16px -12px var(--navy-a44)}
+.book-stack .sheet-back{border-radius:11px 0 0 11px;box-shadow:inset -12px 0 16px -12px var(--navy-a44)}
+.book-stack::before,.book-stack::after{content:"";position:absolute;left:2px;right:2px;height:5px;bottom:-6px;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--paper) 0 1px,var(--sand) 1px 2px);border-radius:0 0 8px 8px;z-index:0}
+.book-stack::after{left:50%;width:2px;right:auto;bottom:-7px;background:var(--navy-a44)}
+.book-stack .book-info{background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 25px,var(--navy-a20) 25px 26px);background-position:0 6px}
+.book-stack .book-info h3,.book-stack .book-info .eyebrow{background:var(--paper);display:table}
+.book-stack .book-photo{padding:12px;background:var(--paper)}
+.book-stack .book-photo img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:5px}
+.book-stack .book-photo figcaption{bottom:18px;left:18px;right:18px;border-radius:2px}
+.book-stack .book-spine{width:6px;background:linear-gradient(90deg,var(--navy-a30),var(--navy-a44),var(--cream-a40));transform:translateX(-3px)}
+.scroll-catalogue .book-footer{margin-top:24px}
+@media(max-width:810px){.scroll-catalogue .book-stack{box-shadow:0 0 0 4px var(--navy),0 5px 0 4px var(--navy),0 15px 25px var(--navy-a44)}.book-stack .book-photo img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}.book-stack .book-photo figcaption{left:12px;right:12px;bottom:13px}.scroll-catalogue .book-footer{margin-top:18px}}
+
+/* The navigation stays in its original hero position, then becomes a floating capsule. */
+.navdev-main{position:relative}
+.navdev-main>.nav-shell{position:absolute;top:24px;left:clamp(16px,3.33vw,48px);right:clamp(16px,3.33vw,48px);margin-inline:auto;z-index:110;color:var(--cream);max-width:1600px}
+.hero-nav-reserve{height:var(--hero-nav-height,68px)}
+.navdev-main>.nav-shell .navbar{transition:border-radius .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .35s ease}
+.navdev-main>.nav-shell.is-floating{position:fixed;top:12px;left:clamp(12px,4vw,60px);right:clamp(12px,4vw,60px)}
+.nav-shell.is-floating .navbar{border-radius:999px;background:var(--navy);box-shadow:0 8px 26px var(--navy-a44);border-color:var(--cream-a38)}
+.nav-shell.is-floating .nav-trial,.nav-shell.is-floating .mark{border-radius:999px}
+.nav-shell.is-floating.menu-open .navbar{border-radius:24px}
+html{scroll-padding-top:96px}
+.programme-stack .service{top:96px!important}
+@media(max-width:810px){.navdev-main>.nav-shell{top:14px}.hero-nav-reserve{height:var(--hero-nav-height,62px)}.navdev-main>.nav-shell.is-floating{top:8px;left:10px;right:10px}.programme-stack .service{top:84px!important}html{scroll-padding-top:84px}}
+@media(max-width:810px) and (max-height:680px){.programme-stack .service{top:auto!important;position:relative!important}}
+@media(prefers-reduced-motion:reduce){.navdev-main>.nav-shell .navbar{transition:none}}
