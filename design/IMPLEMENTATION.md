@@ -27,3 +27,9 @@ The navigation keeps its original hero placement and turns into a fixed, rounded
 
 ## Opening sequence
 A cream preloader with the navy NAVDEV wordmark appears before React mounts. The complete opening is timed for three seconds: the NAVDEV wordmark stays fully visible for at least 1,000 ms, even on cached loads, followed by two seconds of choreography; the actual hero images and font prepare concurrently with a 650 ms cap. Then the wordmark fades away and the seven live hero photographs drop in sequence against the cream background, then the navy hero background, navigation and headline fade in. The GSAP entrance restores the original photo rotations and never modifies the drag plane. Reduced motion, deep links, intentional scrolling and keyboard navigation skip the sequence. An eight-second fail-safe clears the static overlay if the app fails to start.
+
+## Dedicated division homepages
+- Class: Figma desktop final frame 46:25 and entrance frame 114:2; responsive course catalogue (seven entries), subject filters, details and enquiry preview.
+- Preschool: Figma frame 210:2, including the authored play-led motion artwork, programme inquiry, typical day, care and admissions sections.
+- Sports: Figma frame 164:3 and public detail layouts 164:15–17, 164:28, 164:30 and 164:32; sport selection, playbook, centre directory, turf and enquiry demos.
+- Original Figma photographs are bundled as full-composition WebP files and original SVGs unchanged (about 4.5 MB total across the three divisions). The Org navbar points to /class, /preschool and /sports; /school aliases preschool. Individual Vite chunks, direct route rewrites and Windows preview support ensure refresh works. Authentication, reservations, payments and enquiry delivery are not connected; Tamil coverage is partial and explicitly identified.

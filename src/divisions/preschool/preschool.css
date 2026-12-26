@@ -1,0 +1,156 @@
+/* Responsive implementation of Figma 210:2, scoped to NavDev Preschool. */
+.preschool-division{
+ --ps-paper:#fbf8f0;--ps-white:#fffdf8;--ps-main:#fcfaf5;--ps-muted:#455473;--ps-card-text:#354461;
+ --ps-lilac:#e8ecff;--ps-pale-lilac:#f0efff;--ps-coral:#fee5dc;--ps-lime:#e9f3bd;--ps-pink:#f5e7f9;--ps-butter:#ffe7b6;--ps-bright:#e7f78f;--ps-line:#d5d6df;--ps-muted-line:#0b1b3f2e;
+ position:relative;background:var(--ps-main);color:var(--navy);font-family:var(--body-font);line-height:1.5;min-height:100vh;overflow-x:clip;color-scheme:light
+}
+.preschool-division *{box-sizing:border-box}
+.preschool-division :is(h1,h2,h3,.ps-brand strong){font-family:var(--display);font-weight:600;font-variation-settings:"SOFT" 0,"WONK" 1;letter-spacing:-.035em;color:inherit;margin:0;max-width:none}
+.preschool-division :is(p,figure,ul,ol){margin:0}
+.preschool-division :is(ul,ol){padding:0;list-style:none}
+.preschool-division a{text-decoration:none;color:inherit}
+.preschool-division section[id],.preschool-division article[id]{scroll-margin-top:108px}
+.preschool-division .ps-wrap{width:min(1264px,calc(100% - 2 * clamp(22px,6.11vw,88px)));margin:auto}
+.preschool-division .ps-skip{position:absolute;top:-150px;left:24px;background:white;color:var(--navy);padding:12px;z-index:90}
+.preschool-division .ps-skip:focus{top:10px}
+.preschool-division .ps-navbar{position:sticky;top:16px;z-index:20;width:min(1264px,calc(100% - 2 * clamp(22px,6.11vw,88px)));height:71px;margin:28px auto -99px;isolation:isolate}
+.preschool-division .ps-nav-inner{min-height:71px;padding:10px 13px 10px 15px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.82);border:1px solid #ffffffe8;border-radius:60px;box-shadow:0 7px 22px #0b1b3f17;backdrop-filter:blur(14px)}
+.preschool-division .ps-brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
+.preschool-division .ps-brand-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--royal);color:#fff;border-radius:11px;font-family:var(--display);font-weight:600;font-size:23px;line-height:1}
+.preschool-division .ps-brand-copy{display:flex;flex-direction:column}
+.preschool-division .ps-brand-copy strong{font-size:29px;line-height:30px;letter-spacing:-.7px}
+.preschool-division .ps-brand-copy small{font-size:8px;line-height:13px;font-weight:600;letter-spacing:.8px}
+.preschool-division .ps-nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,26px)}
+.preschool-division .ps-nav a:not(.ps-action),.preschool-division .ps-login{font-size:14px;line-height:19px;font-weight:600;white-space:nowrap}
+.preschool-division .ps-nav a.ps-current{background:#e7e9fa;color:var(--royal);border-radius:30px;padding:8px 13px}
+.preschool-division .ps-nav a:hover,.preschool-division .ps-login:hover{text-decoration:underline;text-underline-offset:3px}
+.preschool-division .ps-login{background:none;border:0;padding:5px 0}
+.preschool-division .ps-parent-actions{display:flex;gap:17px;align-items:center;flex-shrink:0}
+.preschool-division .ps-parent-actions .ps-login{font-size:13px}
+.preschool-division .ps-action{border:1px solid transparent;background:var(--royal);color:white;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 20px;border-radius:99px;font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;text-decoration:none}
+.preschool-division .ps-action:hover{background:#365aff}
+.preschool-division .ps-action.ps-dark{background:var(--navy);color:white}
+.preschool-division .ps-action.ps-dark:hover{background:var(--royal)}
+.preschool-division .ps-action.ps-outline{background:var(--ps-paper);color:var(--navy);border-color:#d4d5dd}
+.preschool-division .ps-action.ps-outline:hover{border-color:var(--royal);color:var(--royal)}
+.preschool-division .ps-menu-toggle,.preschool-division .ps-mobile{display:none}
+.preschool-division .ps-hero{position:relative;background:var(--ps-paper);min-height:820px;overflow:hidden;padding-top:119px}
+.preschool-division .ps-halo{position:absolute;left:50%;transform:translateX(-50%);top:-67px;pointer-events:none;max-width:none}
+.preschool-division .ps-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,622px);gap:clamp(24px,4.5vw,68px);align-items:start;padding-bottom:63px}
+.preschool-division .ps-hero-copy{padding-top:57px}
+.preschool-division .ps-label{display:flex;align-items:center;gap:9px;color:var(--royal);font-size:12px;font-weight:600;line-height:18px;letter-spacing:1.7px}
+.preschool-division .ps-hero h1{font-size:clamp(58px,5.55vw,80px);line-height:1.29;letter-spacing:-3.2px;margin:26px 0}
+.preschool-division :is(.ps-hero h1,.ps-day h2) span{color:var(--royal)}
+.preschool-division .ps-hero-description{color:var(--ps-muted);font-size:20px;line-height:31px;max-width:452px}
+.preschool-division .ps-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.preschool-division .ps-scene-holder{width:100%;aspect-ratio:622 / 638;position:relative;overflow:hidden;border-radius:38px;background:var(--royal);isolation:isolate}
+.preschool-division .ps-motion-toggle{position:absolute;right:18px;bottom:17px;z-index:100;border:1px solid #ffffff80;background:var(--navy);color:white;border-radius:99px;min-height:32px;padding:5px 10px;font-size:10px;font-weight:600}
+.preschool-division .ps-cue{position:absolute;bottom:37px;left:0;display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--ps-muted);letter-spacing:1.7px}
+.preschool-division .ps-values{background:var(--navy);color:white}
+.preschool-division .ps-values-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:22px;min-height:92px}
+.preschool-division .ps-value{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px;line-height:25px;padding:10px 8px}
+.preschool-division .ps-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.preschool-division .lilac{background:var(--ps-lilac)}
+.preschool-division .coral{background:var(--ps-coral)}
+.preschool-division .lime{background:var(--ps-lime)}
+.preschool-division .pink{background:var(--ps-pink)}
+.preschool-division .butter{background:var(--ps-butter)}
+.preschool-division .ps-section{padding:75px 0}
+.preschool-division .ps-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:35px}
+.preschool-division .ps-section-heading h2{font-size:clamp(36px,3.6vw,51px);line-height:1.15;margin:10px 0 0}
+.preschool-division .ps-section-heading>p{color:var(--ps-muted);font-size:16px;line-height:25px;max-width:330px}
+.preschool-division .ps-programmes{background:var(--ps-white);padding-top:85px;padding-bottom:64px}
+.preschool-division .ps-programmes h2{font-size:clamp(40px,4.1vw,59px)}
+.preschool-division .ps-programme-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.preschool-division .ps-programme-card{border-radius:25px;padding:13px 13px 15px;min-height:432px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.preschool-division .ps-card-image{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:278/182}
+.preschool-division .ps-card-image>img{width:100%;height:100%;object-fit:cover}
+.preschool-division .ps-card-image>span,.preschool-division .ps-age{font-weight:600;line-height:15px;font-size:10px;letter-spacing:.95px;padding:6px 11px;border-radius:99px;background:var(--ps-white);display:inline-flex;align-self:flex-start}
+.preschool-division .ps-card-image>span{position:absolute;left:12px;top:12px}
+.preschool-division .ps-card-copy{display:flex;flex-direction:column;gap:8px;padding-inline:7px;flex:1;justify-content:center}
+.preschool-division .ps-card-copy h3{font-size:34px;line-height:39px;letter-spacing:-1px}
+.preschool-division .ps-card-copy>p:last-child{color:var(--ps-card-text);font-size:15px;line-height:23px}
+.preschool-division .ps-card-cta{border-top:1px solid var(--ps-muted-line);padding:10px 5px 0 7px;min-height:47px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.preschool-division .ps-card-cta>span{background:var(--navy);color:white;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.preschool-division .ps-card-cta:hover{text-decoration:underline;text-underline-offset:3px}
+.preschool-division .ps-note{color:var(--ps-muted);font-size:13px;line-height:19px;font-weight:500}
+.preschool-division .ps-programmes .ps-note{margin-top:30px}
+.preschool-division .ps-day{background:var(--ps-pale-lilac);min-height:600px;padding-block:69px}
+.preschool-division .ps-day-grid{display:grid;grid-template-columns:minmax(0,598px) minmax(0,1fr);align-items:center;gap:68px}
+.preschool-division .ps-day-photo{position:relative;border-radius:30px;overflow:hidden;min-height:448px}
+.preschool-division .ps-day-photo>img{width:100%;height:448px;object-fit:cover;border-radius:30px}
+.preschool-division .ps-day-sticker-wrap{position:absolute;left:22px;bottom:36px;transform:rotate(-5deg)}
+.preschool-division .ps-sticker{display:inline-flex;align-items:center;gap:8px;border-radius:99px;background:#e5f490;color:var(--navy);font-weight:600;font-size:11px;letter-spacing:1.3px;padding:11px 14px}
+.preschool-division .ps-day-copy{position:relative;max-width:598px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.preschool-division .ps-day-copy h2{font-size:clamp(40px,4.24vw,61px);line-height:1.07;letter-spacing:-2.3px}
+.preschool-division .ps-day-copy>p:not(.ps-label):not(.ps-note){font-size:17px;line-height:27px;color:var(--ps-muted);max-width:474px}
+.preschool-division .ps-day-stars{position:absolute;right:18px;top:18px;display:flex;align-items:flex-end;flex-direction:column-reverse;gap:0;pointer-events:none}
+.preschool-division .ps-routine{display:flex;flex-direction:column;gap:9px}
+.preschool-division .ps-routine li{display:flex;align-items:center;gap:12px}
+.preschool-division .ps-routine .ps-icon{width:38px;height:38px;border-radius:12px}
+.preschool-division .ps-routine strong{font-size:15px;line-height:20px;font-weight:600}
+.preschool-division .ps-routine p{font-size:13px;line-height:19px;color:var(--ps-muted)}
+.preschool-division .ps-day-copy .ps-note{font-size:12px}
+.preschool-division .ps-care{background:var(--ps-paper);min-height:432px;padding:60px 0 58px}
+.preschool-division .ps-care-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:35px}
+.preschool-division .ps-care-card,.preschool-division .ps-admissions-card{background:var(--ps-white);border:1px solid #e3dfd5;border-radius:21px;padding:19px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.preschool-division .ps-care-card .ps-icon{border-radius:12px;width:38px;height:38px}
+.preschool-division .ps-care-card h3,.preschool-division .ps-admissions-card h3{font-size:23px;line-height:28px;letter-spacing:-.4px}
+.preschool-division .ps-care-card p,.preschool-division .ps-admissions-card p{font-size:14px;line-height:22px;color:var(--ps-muted)}
+.preschool-division .ps-admissions{background:var(--ps-pale-lilac);padding:60px 0}
+.preschool-division .ps-admissions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:35px}
+.preschool-division .ps-admissions-card{min-height:178px;border-color:transparent;padding-top:17px}
+.preschool-division .ps-number{border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:12px;font-weight:600}
+.preschool-division .ps-visit{background:var(--royal);color:white;padding:43px 0;overflow:hidden}
+.preschool-division .ps-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,626px);gap:60px;align-items:center}
+.preschool-division .ps-visit-copy{position:relative;min-height:400px;display:flex;align-items:flex-start;padding-top:32px}
+.preschool-division .ps-visit-orbits{position:absolute;inset:0;pointer-events:none}
+.preschool-division .ps-visit-ring{position:absolute;max-width:none}
+.preschool-division .ps-ring-0{left:64px;top:150px;transform:rotate(-13deg)}
+.preschool-division .ps-ring-1{left:40px;top:166px;transform:rotate(-9deg)}
+.preschool-division .ps-ring-2{left:16px;top:188px;transform:rotate(-5deg)}
+.preschool-division .ps-ring-3{left:-11px;top:213px;transform:rotate(-1deg)}
+.preschool-division .ps-visit-content{position:relative;z-index:1;display:flex;flex-direction:column;gap:19px}
+.preschool-division .ps-visit-content .ps-label{color:#fff}
+.preschool-division .ps-visit-content h2{font-size:clamp(42px,4.3vw,62px);line-height:1.1;letter-spacing:-2.1px}
+.preschool-division .ps-visit-content h2 span{color:var(--ps-bright)}
+.preschool-division .ps-visit-content>p:last-child{font-size:17px;line-height:27px;max-width:407px}
+.preschool-division .ps-form{color:var(--navy);background:var(--ps-white);border-radius:26px;padding:25px 27px;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:14px;position:relative;z-index:1}
+.preschool-division .ps-form h3{font-size:29px;line-height:34px;letter-spacing:-.5px}
+.preschool-division .ps-form-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.preschool-division .ps-form label{font-size:13px;line-height:19px;font-weight:600;display:flex;flex-direction:column;gap:6px;color:var(--navy)}
+.preschool-division .ps-form input:not([type=checkbox]),.preschool-division .ps-form select{appearance:none;display:block;min-height:47px;width:100%;font-size:13px;line-height:19px;padding:13px;border-radius:11px;border:1px solid var(--ps-line);background:#f9f8f3;color:var(--navy);font-weight:400}
+.preschool-division .ps-form input::placeholder{color:#52607a;opacity:1}
+.preschool-division .ps-select-wrap{position:relative;display:block}
+.preschool-division .ps-select-wrap img{position:absolute;right:14px;top:16px;pointer-events:none}
+.preschool-division .ps-form select{padding-right:36px}
+.preschool-division .ps-form .ps-consent{flex-direction:row;align-items:flex-start;gap:9px;color:var(--ps-muted);font-weight:400}
+.preschool-division .ps-consent input{width:17px;height:17px;accent-color:var(--royal);margin:1px 0 0;padding:0;min-height:0;flex-shrink:0}
+.preschool-division .ps-submit{display:inline-flex!important;min-height:44px!important;align-self:flex-start;background:var(--navy)!important;color:white!important;border:0!important;border-radius:99px!important;padding:10px 38px 10px 15px!important;position:relative;font-size:13px!important;font-weight:600!important}
+.preschool-division .ps-submit:after{content:"";background:url('/assets/preschool/imgArrow1.svg') no-repeat center;position:absolute;right:13px;top:50%;transform:translateY(-50%);width:16px;height:16px}
+.preschool-division .ps-form-note,.preschool-division .ps-form-status{font-size:12px;line-height:17px;color:#52607a}
+.preschool-division .ps-form-status:empty{display:none}
+.preschool-division .ps-form-status:not(:empty){background:var(--ps-lime);padding:9px;border-radius:8px;color:var(--navy)}
+.preschool-division .ps-footer{background:var(--navy);color:white;padding:53px 0 21px}
+.preschool-division .ps-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.preschool-division .ps-footer-grid>div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.preschool-division .ps-footer .ps-brand-copy strong{font-size:28px;color:white}
+.preschool-division .ps-footer-grid>div:first-child>p{font-size:16px;color:#d5dffa;line-height:25px}
+.preschool-division .ps-footer-label{color:var(--ps-bright);font-size:11px;font-weight:600;letter-spacing:1.3px}
+.preschool-division .ps-footer-grid a:not(.ps-brand),.preschool-division .ps-footer-grid button{background:none;color:white;border:0;padding:0;font-size:14px;font-weight:500;line-height:20px;text-align:left}
+.preschool-division .ps-footer-grid a:hover,.preschool-division .ps-footer-grid button:hover{text-decoration:underline;text-underline-offset:3px}
+.preschool-division .ps-back-org{margin-top:8px}
+.preschool-division .ps-legal{display:flex;justify-content:space-between;gap:20px;padding-top:19px;margin-top:45px;border-top:1px solid #8291b887;color:#d5dffa;font-size:12px;line-height:20px}
+.preschool-division .ps-dialog{width:min(460px,calc(100% - 48px));padding:24px;border:0;border-radius:24px;color:var(--navy);background:var(--ps-white);margin:auto}
+.preschool-division .ps-dialog::backdrop{background:#0b1b3f88}
+.preschool-division .ps-dialog h2{font-size:32px;margin-bottom:14px}
+.preschool-division .ps-dialog p{margin-bottom:20px;color:var(--ps-muted)}
+.preschool-division .ps-dialog .ps-action{margin-right:7px}
+@media(max-width:1170px){.preschool-division .ps-parent-actions{display:none}.preschool-division .ps-nav{gap:16px}.preschool-division .ps-nav .ps-mobile{display:inline-flex}.preschool-division .ps-nav .ps-mobile.ps-login{display:none}.preschool-division .ps-hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:35px}.preschool-division .ps-hero{min-height:680px}.preschool-division .ps-hero-copy{padding-top:25px}.preschool-division .ps-hero h1{font-size:clamp(52px,6.2vw,73px)}.preschool-division .ps-value{font-size:16px}.preschool-division .ps-day-grid{gap:35px}}
+@media(max-width:950px){.preschool-division .ps-navbar{top:8px;margin-top:16px;margin-bottom:-87px;width:calc(100% - 36px);height:auto}.preschool-division .ps-menu-toggle{display:inline-flex;justify-content:center;align-items:center;color:white;background:var(--navy);border:0;border-radius:99px;min-width:76px;min-height:42px;padding:8px 15px;font-size:14px;font-weight:600}.preschool-division .ps-nav-inner{flex-wrap:wrap;border-radius:28px}.preschool-division .ps-nav{display:none;width:100%;flex-basis:100%;padding:12px 8px;align-items:stretch;gap:9px;flex-direction:column}.preschool-division .ps-nav.ps-open{display:flex}.preschool-division .ps-nav a:not(.ps-action),.preschool-division .ps-nav button{padding:8px 13px;min-height:44px}.preschool-division .ps-nav .ps-mobile.ps-login{display:flex;text-align:left}.preschool-division .ps-nav .ps-mobile{align-self:flex-start}.preschool-division .ps-hero{padding-top:108px;min-height:0}.preschool-division .ps-hero-copy{padding-top:0}.preschool-division .ps-hero h1{font-size:clamp(50px,6vw,65px);line-height:1.14;letter-spacing:-2px}.preschool-division .ps-hero-description{font-size:17px;line-height:27px}.preschool-division .ps-cue{bottom:28px}.preschool-division .ps-values-grid{grid-template-columns:repeat(2,1fr);gap:8px 18px;padding-block:12px}.preschool-division .ps-programme-grid,.preschool-division .ps-care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preschool-division .ps-programme-card{min-height:390px}.preschool-division .ps-day-grid{grid-template-columns:1fr 1fr;gap:28px}.preschool-division .ps-day-photo,.preschool-division .ps-day-photo>img{min-height:350px;height:100%}.preschool-division .ps-day-photo>img{aspect-ratio:4/5}.preschool-division .ps-visit-grid{grid-template-columns:1fr 1.1fr;gap:25px}.preschool-division .ps-footer-grid{grid-template-columns:1.5fr 1fr 1fr;gap:22px}.preschool-division .ps-footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:650px){.preschool-division .ps-wrap{width:calc(100% - 36px)}.preschool-division .ps-brand-copy strong{font-size:26px}.preschool-division .ps-brand-copy small{font-size:7px}.preschool-division section[id],.preschool-division article[id]{scroll-margin-top:92px}.preschool-division .ps-hero-grid{display:flex;flex-direction:column;gap:30px;padding-bottom:64px}.preschool-division .ps-hero-copy{padding-top:10px}.preschool-division .ps-hero h1{font-size:clamp(48px,12vw,66px);margin:18px 0}.preschool-division .ps-hero-actions{gap:8px;margin-top:20px}.preschool-division .ps-action{font-size:13px;min-height:46px;padding:11px 14px}.preschool-division .ps-scene-holder{border-radius:25px}.preschool-division .ps-motion-toggle{bottom:9px;right:10px;font-size:9px;min-height:28px}.preschool-division .ps-cue{bottom:27px;letter-spacing:1px;font-size:10px}.preschool-division .ps-value{font-size:14px;line-height:20px;padding:8px 0;gap:8px}.preschool-division .ps-values-grid{gap:6px 12px}.preschool-division .ps-icon{width:31px;height:31px}.preschool-division .ps-section{padding:54px 0}.preschool-division .ps-section-heading{align-items:flex-start;flex-direction:column;gap:13px}.preschool-division .ps-section-heading>p{font-size:15px;line-height:23px}.preschool-division .ps-section-heading h2{font-size:38px;line-height:1.1}.preschool-division .ps-programme-grid{margin-top:27px;gap:12px}.preschool-division .ps-programme-card{padding:8px 8px 10px;gap:10px;min-height:310px;border-radius:19px}.preschool-division .ps-card-image{border-radius:12px;aspect-ratio:1.2}.preschool-division .ps-card-copy{padding-inline:4px;gap:6px}.preschool-division .ps-card-copy h3{font-size:27px;line-height:33px}.preschool-division .ps-card-copy>p:last-child{font-size:13px;line-height:19px}.preschool-division .ps-card-image>span,.preschool-division .ps-age{font-size:8px;letter-spacing:.4px;padding:4px 6px}.preschool-division .ps-card-image>span{left:8px;top:8px}.preschool-division .ps-card-cta{font-size:11px;padding:9px 2px 0;min-height:42px}.preschool-division .ps-card-cta>span{width:26px;height:26px}.preschool-division .ps-day-grid{grid-template-columns:1fr;gap:28px}.preschool-division .ps-day-photo,.preschool-division .ps-day-photo>img{height:280px;min-height:0;aspect-ratio:auto}.preschool-division .ps-day-photo{border-radius:22px}.preschool-division .ps-day-photo>img{border-radius:22px}.preschool-division .ps-day-sticker-wrap{bottom:21px;left:16px}.preschool-division .ps-sticker{font-size:9px;padding:8px 10px;letter-spacing:.7px}.preschool-division .ps-day-copy h2{font-size:44px}.preschool-division .ps-day-stars{right:10px;top:32px}.preschool-division .ps-care-grid{gap:12px;margin-top:25px}.preschool-division .ps-care-card{padding:14px;gap:8px;border-radius:16px}.preschool-division .ps-care-card h3,.preschool-division .ps-admissions-card h3{font-size:22px;line-height:26px}.preschool-division .ps-care-card p,.preschool-division .ps-admissions-card p{font-size:13px;line-height:20px}.preschool-division .ps-admissions-grid{grid-template-columns:1fr;gap:12px;margin-top:26px}.preschool-division .ps-admissions-card{min-height:0;padding:17px}.preschool-division .ps-visit-grid{grid-template-columns:1fr;gap:18px}.preschool-division .ps-visit{padding:43px 0}.preschool-division .ps-visit-copy{min-height:0;padding:0;overflow:hidden}.preschool-division .ps-visit-content{gap:13px;padding-bottom:20px}.preschool-division .ps-visit-content h2{font-size:48px}.preschool-division .ps-visit-content>p:last-child{font-size:16px;line-height:25px}.preschool-division .ps-form{padding:22px 18px;border-radius:22px}.preschool-division .ps-form h3{font-size:27px}.preschool-division .ps-form-two{grid-template-columns:1fr;gap:12px}.preschool-division .ps-form select{font-size:12px}.preschool-division .ps-footer{padding:38px 0 24px}.preschool-division .ps-footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.preschool-division .ps-legal{flex-direction:column;gap:5px;margin-top:32px}.preschool-division .ps-footer .ps-brand-copy strong{font-size:26px}}
+@media(max-width:360px){.preschool-division .ps-programme-grid,.preschool-division .ps-care-grid{grid-template-columns:1fr}.preschool-division .ps-programme-card{min-height:340px}.preschool-division .ps-values-grid{grid-template-columns:1fr 1fr}.preschool-division .ps-hero h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.preschool-division *{scroll-behavior:auto}.preschool-division .ps-motion-toggle{display:none}}
+
+
+.preschool-division .ps-visit-content>p:last-child{color:white}

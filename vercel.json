@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/class",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/preschool",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/school",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sports",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="288" height="150" viewBox="0 0 288 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Street and water diagram" clip-path="url(#clip0_0_24)">
+<path id="Vector" d="M0 75L76.8 33.75L115.2 60L288 22.5M0 131.25L288 97.5M32.64 0L133.44 150M114.24 0L214.08 150M224.64 0L203.52 150M0 50.625L288 133.125" stroke-width="7.58947" stroke="white"/>
+<path id="Vector_2" d="M0 101.25L288 40.3125M58.56 0L163.2 150" stroke-width="3.79473" stroke="#B1C4EA"/>
+<path id="Vector_3" opacity="0.75" d="M219.84 0C192.96 55.625 204.16 105.625 253.44 150H288V0H219.84Z" fill="#D1E3F0"/>
+</g>
+<defs>
+<clipPath id="clip0_0_24">
+<rect width="288" height="150" fill="white"/>
+</clipPath>
+</defs>
+</svg>

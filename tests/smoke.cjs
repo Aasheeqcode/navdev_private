@@ -16,7 +16,7 @@ const {chromium}=require('playwright'); const assert=require('node:assert/strict
  await page.locator('.catalogue-static').scrollIntoViewIfNeeded();assert.equal(await page.locator('.catalogue-static .static-spread:visible').count(),4);assert.equal(await page.getByRole('button',{name:'Next sport',exact:true}).count(),0);
  await page.getByRole('button',{name:'View Class programme film preview'}).click();assert.equal(await page.locator('dialog').evaluate(d=>d.open),true);await page.getByRole('button',{name:'Close preview'}).click();
  await page.getByRole('button',{name:'Next gallery photo'}).click();assert.match(await page.locator('.gallery-controls').innerText(),/02 \/ 05/);
- if(viewport.width<810){await page.getByRole('button',{name:/Menu/}).click();assert.equal(await page.locator('#navigation').isVisible(),true);await page.locator('#navigation').getByRole('link',{name:'School'}).click();assert.equal(await page.locator('#navigation').isVisible(),false)}
+ if(viewport.width<810){await page.getByRole('button',{name:/Menu/}).click();assert.equal(await page.locator('#navigation').isVisible(),true);await page.locator('#navigation').getByRole('link',{name:'Foundation'}).click();assert.equal(await page.locator('#navigation').isVisible(),false)}
  await page.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});
  const broken=await page.evaluate(()=>[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src));assert.deepEqual(broken,[]);
  assert.deepEqual(errors,[]);await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'/tmp/navdev-full-'+viewport.width+'.png',fullPage:true});

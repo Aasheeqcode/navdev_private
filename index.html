@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b1b3f"/><meta name="description" content="Explore NavDev's classes, preschool, sports coaching and foundation programmes."/><title>NavDev — Learn · Play · Grow · Give</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><style>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b1b3f"/><meta name="description" content="Explore NavDev's classes, preschool, sports coaching and foundation programmes."/><title>NavDev — Learn · Play · Grow · Give</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><script>if(/^\/(class|preschool|school|sports)\/?$/.test(location.pathname)){document.documentElement.dataset.division="loading"}</script><style>
+html[data-division] #navdev-preloader{display:none}
+html[data-division]{scroll-padding-top:0}
+.division-loading{min-height:100vh;display:grid;place-items:center;color:#0b1b3f;background:#f5efe0;font:600 18px "Inter Variable",Arial,sans-serif}
 #navdev-preloader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#f5efe0;color:#0b1b3f;pointer-events:auto;animation:navdev-intro-failsafe .25s ease 8s forwards}
 #navdev-preloader span{font-family:"Inter Variable",Arial,sans-serif;font-weight:800;letter-spacing:-.025em;font-size:clamp(58px,13.2vw,184px);line-height:1;display:block}
 @keyframes navdev-intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}

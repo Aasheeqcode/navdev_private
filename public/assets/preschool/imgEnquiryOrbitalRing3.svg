@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="478" height="238" viewBox="0 0 478 238" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_10" fill="white">
+<path d="M478 119C478 184.722 370.996 238 239 238C107.004 238 0 184.722 0 119C0 53.2781 107.004 0 239 0C370.996 0 478 53.2781 478 119Z"/>
+</mask>
+<ellipse id="Enquiry orbital ring 3" cx="239" cy="119" rx="239" ry="119" stroke-width="2" stroke="#DBE2FF" stroke-opacity="0.24" mask="url(#stroke0_0_10)"/>
+</svg>
