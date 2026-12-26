@@ -27,7 +27,7 @@ export function useOpeningIntro(){
       gsap.set(chrome,{clearProps:'opacity'});
       gsap.set(hero,{clearProps:'backgroundColor'});
       gsap.set(stage,{clearProps:'overflow'});
-      root.inert=wasInert;curtain.remove();html.dataset.intro='complete';
+      root.inert=wasInert;curtain.remove();html.dataset.introEnded=String(performance.now());html.dataset.intro='complete';
       window.removeEventListener('scroll',onScroll);window.removeEventListener('wheel',requestFinish);
       window.removeEventListener('touchmove',requestFinish);window.removeEventListener('keydown',onKey);
       curtain.removeEventListener('pointerdown',requestFinish);reduce.removeEventListener('change',onReduce);
@@ -65,6 +65,8 @@ export function useOpeningIntro(){
       timeline.to(photos,{y:0,opacity:1,duration:.58,stagger:.17,ease:'power3.out',clearProps:'transform,opacity'},.47);
       timeline.to(hero,{backgroundColor:originalBackground,duration:.52,ease:'power2.inOut'},1.77);
       timeline.to(chrome,{opacity:1,duration:.5,ease:'power2.out'},1.91);
+      // Compress the choreography to two seconds; the one-second hold is separate.
+      timeline.timeScale(timeline.duration()/2);
     });
     return finish;
   },[]);
