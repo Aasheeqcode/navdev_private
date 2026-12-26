@@ -5,7 +5,7 @@ const {chromium}=require('playwright'); const assert=require('node:assert/strict
  const p=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('http://127.0.0.1:5218/',{waitUntil:'networkidle'});
- const stage=p.locator('.collage-stage');
+ await p.waitForFunction(()=>document.documentElement.dataset.intro==='complete'); const stage=p.locator('.collage-stage');
  await p.waitForFunction(()=>document.querySelector('.collage-stage').dataset.drag==='ready');
  const total=await p.locator('.collage-layer.active .collage-photo').count();
  assert(total>=25,'world needs numerous photos');console.log('World photo tiles:',total);
@@ -30,7 +30,7 @@ const {chromium}=require('playwright'); const assert=require('node:assert/strict
  await p.close();
  const m=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'no-preference'});
  const me=[];m.on('pageerror',e=>me.push(e.message));await m.goto('http://127.0.0.1:5218/',{waitUntil:'networkidle'});
- const ms=m.locator('.collage-stage');await m.waitForFunction(()=>document.querySelector('.collage-stage').dataset.drag==='touch-wait');
+ await m.waitForFunction(()=>document.documentElement.dataset.intro==='complete'); const ms=m.locator('.collage-stage');await m.waitForFunction(()=>document.querySelector('.collage-stage').dataset.drag==='touch-wait');
  assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
  await m.screenshot({path:path.join(process.cwd(),'design','world-rest-mobile.png')});
  await m.getByRole('button',{name:'Explore',exact:true}).click();await m.waitForFunction(()=>document.querySelector('.collage-stage').dataset.drag==='ready');

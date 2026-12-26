@@ -11,7 +11,7 @@ const root=process.cwd();
   const p=await b.newPage({viewport,reducedMotion:'no-preference'}); const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.goto('http://127.0.0.1:5218/',{waitUntil:'networkidle'});
-  await p.locator('h1').waitFor();await p.evaluate(()=>document.fonts.ready);
+  await p.locator('h1').waitFor();await p.waitForFunction(()=>document.documentElement.dataset.intro==='complete');await p.evaluate(()=>document.fonts.ready);
   assert.equal(await p.locator('.astryx-button').count()>0,true);
   const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,button:getComputedStyle(document.querySelector('.hero-copy button')).backgroundColor}));
   assert(metrics.overflow<=1,JSON.stringify(metrics));

@@ -24,3 +24,6 @@ The athlete portraits now descend once when the stage enters the viewport, in a 
 Superr inspired the rounded full-width brand-colour closing panel, a spacious two-column navigation block, and oversized tonal wordmark. NavDev uses its own typography, existing in-page navigation and royal/navy/cream palette. Sports playbook retains its tested scroll turns and entrance timing, with a physical cover, paper edges and rounded sheet treatment. No third-party assets or code copied.
 
 The navigation keeps its original hero placement and turns into a fixed, rounded capsule after crossing the hero. Anchor offsets and pinned catalogue spacing account for the floating bar.
+
+## Opening sequence
+A cream preloader with the navy NAVDEV wordmark appears before React mounts. Once the actual hero images and font are ready (or the 650 ms cap expires), the wordmark fades away and the seven live hero photographs drop in sequence against the cream background, then the navy hero background, navigation and headline fade in. The GSAP entrance restores the original photo rotations and never modifies the drag plane. Reduced motion, deep links, intentional scrolling and keyboard navigation skip the sequence. An eight-second fail-safe clears the static overlay if the app fails to start.
