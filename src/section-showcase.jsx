@@ -1,7 +1,7 @@
 import React,{useLayoutEffect,useRef,useState} from 'react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import {asset,sports,athletes,news} from './content';
+import {asset,sports,athletes,news,stories} from './content';
 gsap.registerPlugin(ScrollTrigger);
 
 const pad=n=>String(n).padStart(2,'0');
@@ -36,15 +36,17 @@ export function ScrollSportsBook({enquire}){
         stack.dataset.turn=f.toFixed(3);
       };
       el.dataset.catalogueMotion='active';
-      gsap.set(bars,{y:()=>-Math.min(innerHeight,600),opacity:.1});
+      gsap.set(bars,{y:()=>-Math.min(innerHeight,600),opacity:0});
+      const landing=gsap.to(bars,{y:0,opacity:1,duration:.7,ease:'power3.out',paused:true,onStart:()=>{el.dataset.barsLanding='running'},onComplete:()=>{el.dataset.barsLanding='landed'}});
+      el.dataset.barsLanding='waiting';
+      ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:()=>landing.play()});
       const tl=gsap.timeline({scrollTrigger:{
         trigger:el,start:'top top+=24',end:()=>'+='+Math.round(innerHeight*3.3),
         pin:true,pinSpacing:true,scrub:.45,invalidateOnRefresh:true,anticipatePin:1,
       }});
-      tl.to(bars,{y:0,opacity:1,duration:1.05,stagger:{amount:.6},ease:'bounce.out'},0);
-      tl.to(clock,{page:sports.length-1,duration:3.2,ease:'none',onUpdate:apply},1.5);
+      tl.to(clock,{page:sports.length-1,duration:3.2,ease:'none',onUpdate:apply},0);
       apply();
-      return()=>{delete el.dataset.catalogueMotion;stack.style.removeProperty('--flip-angle');stack.dataset.page='1';const next={from:0,to:1,visible:0};frameRef.current=next;setFrame(next)};
+      return()=>{delete el.dataset.catalogueMotion;delete el.dataset.barsLanding;stack.style.removeProperty('--flip-angle');stack.dataset.page='1';const next={from:0,to:1,visible:0};frameRef.current=next;setFrame(next)};
     });
     const ready=()=>ScrollTrigger.refresh(true);
     document.fonts?.ready.then(ready).catch(()=>{});
@@ -111,5 +113,56 @@ export function CurvedNews(){
       {news.map(([date,title,desc,caption],i)=><article className="news-card arc-card" key={title}><div className={'news-placeholder n'+i}><span>{pad(i+1)}</span><small>Photo: {caption}</small></div><div className="arc-card-copy"><p className="eyebrow">{date}</p><h3>{title}</h3><p>{desc}</p></div></article>)}
     </div>
     <div className="wrap arc-caption"><span aria-live="polite">Event {pad(active+1)} of {pad(news.length)}</span><p className="demo-note">Sample event content from the design, pending confirmation.</p></div>
+  </section>;
+}
+
+
+// A native horizontal track, with gentle automatic advance while visible.
+export function ParentStories(){
+  const row=useRef(null),pausedRef=useRef(false),[paused,setPaused]=useState(false);
+  const direction=useRef(1),resumeAt=useRef(0);
+  const move=(delta)=>{
+    const el=row.current;if(!el)return;
+    const a=el.children[0],b=el.children[1],step=b?b.offsetLeft-a.offsetLeft:a.offsetWidth;
+    el.scrollBy({left:step*delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
+  const manual=delta=>{resumeAt.current=Date.now()+6500;move(delta)};
+  useLayoutEffect(()=>{
+    const el=row.current;if(!el)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false,hover=false,focused=false;
+    const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.4});
+    observer.observe(el);
+    const enter=e=>{if(e.pointerType==='mouse')hover=true},leave=()=>{hover=false};
+    const focus=()=>{focused=true},blur=e=>{if(!el.contains(e.relatedTarget))focused=false};
+    const interact=()=>{resumeAt.current=Date.now()+6500};
+    el.addEventListener('pointerenter',enter);el.addEventListener('pointerleave',leave);
+    el.addEventListener('focusin',focus);el.addEventListener('focusout',blur);
+    el.addEventListener('pointerdown',interact,{passive:true});el.addEventListener('wheel',interact,{passive:true});
+    const timer=setInterval(()=>{
+      if(!visible||hover||focused||pausedRef.current||reduced.matches||document.hidden||Date.now()<resumeAt.current)return;
+      const end=el.scrollWidth-el.clientWidth;
+      if(end<2)return;
+      if(el.scrollLeft>=end-4)direction.current=-1;
+      if(el.scrollLeft<=4)direction.current=1;
+      move(direction.current);
+    },4000);
+    return()=>{clearInterval(timer);observer.disconnect();el.removeEventListener('pointerenter',enter);el.removeEventListener('pointerleave',leave);el.removeEventListener('focusin',focus);el.removeEventListener('focusout',blur);el.removeEventListener('pointerdown',interact);el.removeEventListener('wheel',interact)};
+  },[]);
+  const toggle=()=>{const next=!pausedRef.current;pausedRef.current=next;setPaused(next);if(!next)resumeAt.current=0};
+  return <section id="stories" data-motion="blend" className="section royal">
+    <div className="wrap">
+      <div className="section-heading"><div><p className="eyebrow">Parent Stories</p><h2>Parent Stories</h2></div>
+        <div className="row-controls story-controls">
+          <button className="story-pause" type="button" aria-pressed={paused} onClick={toggle}>{paused?'Play':'Pause'}<span className="visually-hidden"> parent stories</span></button>
+          <button type="button" aria-label="Previous parent stories" onClick={()=>manual(-1)}><Icon left/></button>
+          <button type="button" aria-label="Next parent stories" onClick={()=>manual(1)}><Icon/></button>
+        </div>
+      </div>
+      <div className="scroll-row story-row" ref={row} role="region" tabIndex={0} aria-label="Parent stories, scroll horizontally or use arrow keys" onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(e.key==='ArrowLeft'?-1:1)}}}>
+        {stories.map(([quote,name,from])=><figure className="testimonial" key={name}><blockquote>"{quote}"</blockquote><figcaption><span className="avatar" aria-hidden="true">{name.split(' ').map(n=>n[0]).join('')}</span><span><strong>{name}</strong><small>{from}</small></span></figcaption></figure>)}
+      </div>
+      <p className="demo-note">Example testimonials from the Figma prototype; require client approval.</p>
+    </div>
   </section>;
 }

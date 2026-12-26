@@ -75,3 +75,11 @@
 @media(prefers-reduced-motion:reduce){.arc-card{will-change:auto}.news-arc{padding-bottom:32px}}
 
 .arc-card .news-placeholder small{color:inherit}.arc-card .news-placeholder.n2,.arc-card .news-placeholder.n3,.arc-card .news-placeholder:not(.n1){color:var(--cream)}.arc-card .news-placeholder.n1{color:var(--navy)}
+
+/* Parent stories: native swipe and trackpad scrolling with a visible next-card cue. */
+#stories .story-row{position:relative;grid-auto-columns:clamp(260px,42%,470px);gap:32px}
+#stories .story-row:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+#stories .story-controls{flex-shrink:0}
+#stories .story-pause{width:auto;min-width:66px;padding-inline:12px;font-size:12px}
+@media(max-width:810px){#stories .story-row{grid-auto-columns:84%;gap:22px}#stories .section-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}}
+@media(prefers-reduced-motion:reduce){#stories .story-pause{display:none}}

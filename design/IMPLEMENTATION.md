@@ -16,3 +16,6 @@ The photo collage is a bounded two-dimensional world, with seven initial photos 
 
 ## Section scroll choreography
 Programme panels now share a sticky top edge and incrementing z-index; the next panel covers the previous one. On short mobile viewports the stack is disabled so every detail stays readable. The pinned sports stage drops eight portraits from above, then scrub-turns a two-sided 3D sheet through all four sports without a page-turn button. Reduced motion displays four static spreads. News uses a native horizontally scrollable carousel whose card depth, tilt and arc follow the current centre item; it supports trackpad, touch, buttons and keyboard. All four effects were tested at 1440px and 390px.
+
+## Catalogue entrance and parent stories refinement
+The athlete portraits now descend once when the stage enters the viewport, in a 700 ms power3 ease-out independent of further scrolling. The pinned book still follows scroll progress. Parent stories use native horizontal scrolling and automatic advance while visible, with pause, arrows, touch, keyboard and reduced-motion support.
