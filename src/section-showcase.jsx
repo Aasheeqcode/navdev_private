@@ -1,4 +1,4 @@
-import React,{useLayoutEffect,useRef,useState} from 'react';
+﻿import React,{useLayoutEffect,useRef,useState} from 'react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {asset,sports,athletes,news,stories} from './content';
@@ -152,9 +152,9 @@ export function ParentStories(){
   const toggle=()=>{const next=!pausedRef.current;pausedRef.current=next;setPaused(next);if(!next)resumeAt.current=0};
   return <section id="stories" data-motion="blend" className="section royal">
     <div className="wrap">
-      <div className="section-heading"><div><p className="eyebrow">Parent Stories</p><h2>Parent Stories</h2></div>
+      <div className="section-heading"><div><p className="eyebrow">Parent stories</p><h2>In their words.</h2></div>
         <div className="row-controls story-controls">
-          <button className="story-pause" type="button" aria-pressed={paused} onClick={toggle}>{paused?'Play':'Pause'}<span className="visually-hidden"> parent stories</span></button>
+          <button className="story-pause" type="button" aria-label={paused?'Play parent stories':'Pause parent stories'} onClick={toggle}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={paused?'M6 3v18l15-9z':'M6 4h4v16H6zm8 0h4v16h-4z'}/></svg></button>
           <button type="button" aria-label="Previous parent stories" onClick={()=>manual(-1)}><Icon left/></button>
           <button type="button" aria-label="Next parent stories" onClick={()=>manual(1)}><Icon/></button>
         </div>
@@ -162,7 +162,7 @@ export function ParentStories(){
       <div className="scroll-row story-row" ref={row} role="region" tabIndex={0} aria-label="Parent stories, scroll horizontally or use arrow keys" onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(e.key==='ArrowLeft'?-1:1)}}}>
         {stories.map(([quote,name,from])=><figure className="testimonial" key={name}><blockquote>"{quote}"</blockquote><figcaption><span className="avatar" aria-hidden="true">{name.split(' ').map(n=>n[0]).join('')}</span><span><strong>{name}</strong><small>{from}</small></span></figcaption></figure>)}
       </div>
-      <p className="demo-note">Example testimonials from the Figma prototype; require client approval.</p>
+      <p className="demo-note">Sample parent stories.</p>
     </div>
   </section>;
 }

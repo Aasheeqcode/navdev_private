@@ -1,0 +1,36 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NavDev Sports · Local requests</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#f6f3e9;color:#073e38;max-width:960px;padding:5vw;margin:auto}small{font-weight:700;text-transform:uppercase;letter-spacing:.14em}h1{font-size:clamp(2rem,6vw,4rem);margin:0;letter-spacing:-.05em}article{background:white;border-radius:24px;margin:1rem 0;padding:1.6rem;overflow-wrap:anywhere}h2{margin:.25em 0}button,a,select,input{display:inline-block;border-radius:12px;font:inherit;padding:.7rem;border:1px solid #aaa;background:white;color:inherit;max-width:100%}a,button{background:#073e38;color:white;cursor:pointer;text-decoration:none;border:0}a{background:#d4f475;color:#073e38}form,nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}p{white-space:pre-line}
+</style>
+<small>NavDev Sports · Local staff desk</small><h1>Requests</h1>
+<p>Check availability and agree the price with the customer before booking in ArenaZ. Record the partner reference, then contact the customer directly. Status changes stay on this computer.</p>
+<nav><select aria-label="Filter requests" id="filter"><option value="">All requests</option><option value="booking">Bookings</option><option value="partnership">Partnerships</option></select><button id="refresh">Refresh</button></nav><p id="message" role="status"></p><main></main>
+<script>
+const key=location.hash.slice(1)||sessionStorage.getItem('desk');
+sessionStorage.setItem('desk',key);history.replaceState(null,'','/');
+const root=document.querySelector('main'),filter=document.querySelector('#filter'),message=document.querySelector('#message');
+function add(el,tag,text){const n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+async function load(body){
+ try{
+ const res=await fetch('/requests',{headers:{Authorization:'Bearer '+key},method:body?'POST':'GET',body:body?JSON.stringify(body):undefined});
+ if(!res.ok)throw Error();
+ const rows=(await res.json()).filter(r=>!filter.value||r.kind===filter.value);
+ root.replaceChildren();message.textContent=rows.length?rows.length+' requests':'No requests here yet.';
+ for(const r of rows){
+ const b=r.kind==='booking',a=add(root,'article','');
+ add(a,'small',r.reference+' · '+r.status+' · '+new Date(r.created).toLocaleString());
+ add(a,'h2',b?r.game+' / '+r.facility:r.organisation+' / '+r.partner);
+ add(a,'p',(b?r.date+' at '+r.time+' IST · '+r.duration+' min · '+(r.venue||'Flexible venue'):r.interest)+'\n'+r.area+' · '+r.people+' people\n'+r.notes);
+ add(a,'p',[r.name,r.phone,r.email].filter(Boolean).join(' · '));
+ if(b){const link=add(a,'a','Open ArenaZ ↗');link.href=r.venueId==='mvm'?'https://playatarenaz.sportzvillage.com/arenaz-mvm-thiruneermalai':'https://linktr.ee/arenaz.sportzvillage';link.rel='noopener noreferrer';link.target='_blank'}
+ const f=add(a,'form',''),s=add(f,'select',''),ref=add(f,'input','');
+ s.setAttribute('aria-label','Status');
+ for(const v of b?['Pending','Checking','Confirmed','Unavailable','Cancelled']:['Pending','Contacted','Proposal sent','Closed'])add(s,'option',v);
+ s.value=r.status;ref.value=r.partnerRef;ref.placeholder=b?'ArenaZ reference':'Follow-up note';ref.maxLength=120;
+ s.onchange=()=>ref.required=s.value==='Confirmed';s.onchange();
+ add(f,'button','Save');f.onsubmit=e=>{e.preventDefault();load({reference:r.reference,status:s.value,partnerRef:ref.value.trim()})}
+ }
+ }catch{message.textContent='Could not load or save. Check the staff link and partner reference.'}
+}
+filter.onchange=()=>load();document.querySelector('#refresh').onclick=()=>load();load();
+</script></html>

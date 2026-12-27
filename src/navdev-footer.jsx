@@ -1,7 +1,7 @@
-import React from 'react';
+﻿import React from 'react';
 
-const programmes=[['Class','#class'],['School','#school'],['Sports','#sports'],['Foundation','#foundation']];
-const more=[['About NavDev','#about'],['Find a centre','#locations'],['News and events','#news'],['Free trial','#contact']];
+const programmes=[['Class','/class'],['Preschool','/preschool'],['Sports','/sports'],['Foundation','/foundation']];
+const more=[['About NavDev','/#about'],['Find a centre','/#locations'],['News and events','/#news'],['Get in touch','#contact']];
 
 export function NavDevFooter(){
   return <footer id="footer" className="navdev-footer" data-motion="blend">
@@ -16,8 +16,8 @@ export function NavDevFooter(){
       </div>
       <div className="footer-legal">
         <span>© {new Date().getFullYear()} NavDev. All rights reserved.</span>
-        <a href="#contact">Policies and terms</a>
-        <a className="footer-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="/#faq">FAQs</a>
+        <a className="footer-top" href="#">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>;

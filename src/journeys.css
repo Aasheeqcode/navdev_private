@@ -1,0 +1,126 @@
+﻿/* Shared enquiry fields and typography */
+#root .family-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;color:#172b45;text-align:left;font:500 .95rem/1.45 var(--body-font)}
+#root .family-form :is(.full,h3,.family-send){grid-column:1/-1}
+#root .family-form label{display:grid;min-width:0;gap:.4rem;color:inherit;font:inherit}
+#root .family-form :is(input:not([type=checkbox]),textarea,select){display:block;min-width:0;width:100%;margin:0;background:white;color:#162846;border:1px solid #bbc5d2;border-radius:.8rem;padding:.85rem;font:400 1rem/1.4 var(--body-font);height:auto;appearance:auto}
+#root :is(.family-form,.group-home .group-split) label.permission{display:flex;align-items:center;gap:.7rem;cursor:pointer}
+#root :is(.family-form,.group-home .group-split) .permission input{flex:none;width:1.15rem;height:1.15rem;padding:0;appearance:auto;accent-color:#387468}
+#root .family-form small{color:#465872;font:.87rem/1.5 var(--body-font)}
+#root .family-form .family-send{background:#172e53;color:white;padding:1rem;border-radius:2rem;justify-self:start}
+#root .family-form .full button{background:none;border:0;font-weight:650;padding:.6rem 0;color:#1a469e}
+#root .family-form small:empty{display:none}
+#root .journey-grid{width:min(87%,78rem);margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(2rem,6vw,6rem)}
+#root :is(.try-lesson,.visit-plan,.training,.fund-help,.fund-trust){padding-block:clamp(4.5rem,8vw,8rem);overflow:clip}
+#root .journey-grid small{display:block;font:680 .77rem/1.5 var(--body-font);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;color:inherit}
+#root .journey-grid :is(h1,h2){font:500 clamp(3rem,5.5vw,5.8rem)/1.02 var(--display);letter-spacing:-.055em;margin:0 0 1.35rem;color:inherit;text-wrap:balance}
+#root .journey-grid h3{font:550 clamp(1.55rem,2.5vw,2.75rem)/1.15 var(--display);letter-spacing:-.03em;margin-bottom:1.3rem;color:inherit}
+#root .journey-grid p{font:420 clamp(1rem,1.25vw,1.23rem)/1.6 var(--body-font);margin:0 0 1.3rem;color:inherit;max-width:47ch}
+#root :is(.journey-grid,.fund-help) nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.75rem 0}
+#root :is(.journey-grid,.fund-help) nav button,#root .journey-link{display:inline-flex;align-items:center;padding:.77rem 1.15rem;border-radius:4rem;border:1px solid currentColor;color:inherit;font:600 .96rem/1.3 var(--body-font);background:transparent;cursor:pointer}
+#root :is(.journey-grid,.fund-help) nav button:is(:hover,[aria-pressed=true]),#root .journey-link{color:var(--selected-text,#fff);background:var(--selected-bg,#18345c);border-color:transparent}
+#root .journey-link:hover{transform:translateY(-3px)}
+/* Class, a squared exercise book */
+.try-lesson{background:#e5eefa;color:#142849;background-image:linear-gradient(#36579d0f 1px,transparent 1px),linear-gradient(90deg,#36579d0f 1px,transparent 1px);background-size:2.4rem 2.4rem}
+#root .try-lesson em{color:#3459bf;text-decoration:underline;text-decoration-color:#efaf41;text-underline-offset:.12em;text-decoration-thickness:.055em}
+.lesson-paper{position:relative;margin:.7rem 0;padding:clamp(1.6rem,3.6vw,3.5rem);background:#fffefa;box-shadow:.5rem .6rem 0 #ffc765,0 1.5rem 3rem #203c6521;border-radius:.6rem;--selected-bg:#354fc0}
+.lesson-paper:before{content:'';position:absolute;top:-.75rem;left:36%;width:28%;height:2.3rem;background:#ebc770aa;transform:rotate(-4deg)}
+#root .lesson-paper small{color:#3459bf}
+#root .ndc-hero h1{font-family:var(--display);letter-spacing:-.05em}
+#root .ndc-hero h1>.ndc-words:last-child{color:#f6d397}
+#root .ndc-grid .ndc-course:hover{transform:translateY(-4px)}
+/* Preschool */
+.visit-plan{background:#fff0da;color:#42295d;--selected-bg:#533583}
+#root .visit-plan .journey-grid h2{font-weight:650}
+#root .visit-plan em{color:#a74a35}
+.visit-picture{position:relative;margin:0;transform:rotate(-3deg)}
+.visit-picture img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;border-radius:46% 46% 30% 38%;border:.75rem solid #fffdf6;box-shadow:0 1rem 0 #f6c7ac}
+.visit-picture span{position:absolute;top:-10%;right:0;font-size:clamp(5rem,11vw,12rem);line-height:1;color:#bba3ef;-webkit-text-stroke:3px #452576}
+#root .visit-plan article>button{display:block;text-align:left;width:100%;padding:1rem 3.25rem 1rem 1rem;background:#fffaf1;border:1px solid transparent;border-radius:1.2rem;margin-bottom:.7rem;position:relative;color:#4f4060;font:450 1rem/1.45 var(--body-font)}
+#root .visit-plan button strong{display:block;font-weight:700;color:#42295d}
+.visit-plan button span{position:absolute;right:1rem;top:calc(50% - .9rem);background:white;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center}
+#root .visit-plan article>button:is(:hover,[aria-pressed=true]){background:#e6dafa;border-color:#8767b8}
+#root .visit-plan .journey-link{margin-top:.9rem}
+#root .preschool-division .family-send{background:#51367a}
+#root .preschool-division .ps-motion-toggle{min-width:2.6rem;min-height:2.6rem;border-radius:50%;padding:0}
+/* Sports */
+.training{background:#073e38;color:#f8f5e9;--selected-bg:#d4f475;--selected-text:#113630}
+#root .training .journey-grid h2,#root #sports-home h1{font-family:var(--body-font);text-transform:uppercase;font-weight:850;letter-spacing:-.065em;font-style:italic}
+#root .training em,#root #sports-home h1 span:last-child{color:#d4f475}
+#root .training .journey-grid h3{font-family:var(--body-font);font-weight:720}
+#root .training .journey-grid nav{margin-bottom:2.5rem}
+.training figure{margin:0;position:relative}
+.training figure:before{content:'';position:absolute;inset:-4% 4% 3% -4%;border:1px solid #d4f47590;border-radius:2rem 9rem 2rem 2rem;transform:rotate(3deg)}
+.training img{position:relative;display:block;width:100%;aspect-ratio:.94;object-fit:cover;border-radius:2rem 9rem 2rem 2rem}
+.training figcaption{position:absolute;bottom:5%;left:-4%;transform:rotate(-6deg);background:#d4f475;color:#12342a;text-transform:uppercase;font:850 italic clamp(1.5rem,3vw,3.2rem)/1 var(--body-font);letter-spacing:-.05em;padding:.65rem 1.3rem}
+#root .sports-division .sp-turf-grid>img{display:block;width:100%;object-fit:cover;aspect-ratio:.9;border-radius:1.5rem}
+#root .sports-division .sp-turf-grid{align-items:center}
+.sport-questions{margin-top:2rem;scroll-margin-top:7rem}
+#root .sport-questions details,#root .fund-trust details{border-top:1px solid currentColor;padding:1.3rem 0}
+#root :is(.sport-questions,.fund-trust) summary{color:inherit;font:600 1.13rem/1.4 var(--body-font);cursor:pointer}
+#root :is(.sport-questions,.fund-trust) details p{margin:1rem 0}
+#root .sport-questions .journey-link{--selected-bg:#d4f475;--selected-text:#12342a}
+#root .sports-division .family-send{background:#073e38}
+/* Foundation */
+.foundation-home{background:#f8f3e7;color:#16483e;--selected-bg:#16483e}
+.fund-intro{background:#154b40;color:#fff9ec;padding:clamp(9rem,12vw,13rem) 0 clamp(6rem,10vw,11rem);overflow:clip}
+#root .fund-intro .journey-grid{grid-template-columns:1.14fr .86fr}
+#root .fund-intro h1{font-size:clamp(3rem,5.5vw,6rem)}
+#root .fund-intro em{display:block;color:#ffda96}
+#root .fund-intro .button.nd-action{background:#ffda96;color:#154b40}
+#root .fund-intro .group-link:hover{color:#ffda96}
+.fund-intro figure{position:relative;margin:0 0 0 5%}
+.fund-intro img:first-child{width:100%;aspect-ratio:.86;object-fit:cover;border-radius:50% 50% .7rem .7rem}
+.fund-intro img+img{position:absolute;bottom:-9%;left:-15%;width:54%;aspect-ratio:1.3;object-fit:cover;border:.55rem solid #fff6df;transform:rotate(-7deg)}
+#root .fund-help nav{justify-content:center;margin:0 0 3.5rem}
+#root .fund-help .journey-grid{width:100%}
+.fund-help figure{margin:0}
+.fund-help figure img{width:100%;aspect-ratio:1.07;object-fit:cover;border-radius:.75rem 5rem .75rem .75rem}
+#root .fund-help h2,#root .fund-trust h2{font-size:clamp(2.55rem,4.3vw,4.65rem)}
+#root .fund-help ol{list-style:decimal;margin:1rem 0 2rem;padding-left:1.4rem}
+#root .fund-help li{padding:.45rem;line-height:1.5}
+.fund-trust{background:#e0e9d7}
+#root .fund-trust .journey-grid{align-items:start}
+#root .foundation-home+#contact{background:#123e35}
+#root [lang=ta] .foundation-home :is(h1,h2){line-height:1.4;letter-spacing:0;font-size:clamp(2rem,3.4vw,4rem);overflow-wrap:anywhere}
+@media(max-width:800px){
+ #root .journey-grid,#root .fund-intro .journey-grid{grid-template-columns:1fr}
+ #root .journey-grid :is(h1,h2){font-size:clamp(2.6rem,10.7vw,4.5rem)}
+ .visit-picture,.training figure,.fund-intro figure{width:88%;margin:1rem auto}
+ .visit-picture img,.training img,.fund-intro img:first-child,.fund-help figure img{aspect-ratio:1.4}
+ .fund-intro{padding-block:8rem 5rem}
+ #root .journey-grid nav button,#root .fund-help nav button{padding:.72rem .9rem;font-size:.88rem}
+ #root .fund-help nav{margin-bottom:2rem}
+ #root .training figure{grid-row:1}
+ #root .sports-division .sp-turf-grid>img{aspect-ratio:1.45}
+}
+@media(max-width:540px){
+ #root .family-form{grid-template-columns:minmax(0,1fr)}
+ #root .family-form.ps-form{padding:1.25rem}
+ #root .lesson-paper nav{gap:.3rem}
+ #root .lesson-paper nav button{padding:.6rem .7rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ #root :is(.journey-grid,.fund-help) button,#root .journey-link{transition:transform .32s ease,color .28s,background .28s}
+ .training figure,.training [aria-live],.fund-help .journey-grid,.lesson-paper [aria-live] p{animation:journey-rise .48s ease-out both}
+ @keyframes journey-rise{from{opacity:0;transform:translateY(1rem)}}
+}
+#root .sp-hero .sp-spotlights{border:none;gap:.75rem}
+#root .sp-hero .sp-spotlights button{background:#102e43b8;border:1px solid #ecfffe40;border-radius:2rem;padding:.88rem 1.2rem;align-items:center;gap:.55rem;color:white}
+#root .sp-hero .sp-spotlights button:is(.is-current,:hover,:focus-visible),#root .sp-hero .sp-primary{background:#d4f475;color:#12342a}
+#root .sp-hero .sp-spotlights button span{font:660 clamp(1rem,1.6vw,1.35rem)/1.2 var(--body-font)}
+#root .sp-hero .sp-spotlights small{display:none}
+#root .sp-hero .sp-tactical button{width:2.6rem;height:2.6rem;border-radius:50%;padding:0}
+#root .sp-hero .sp-primary{border-color:transparent}
+#root .sp-hero .sp-primary:hover{background:#ebffb0}
+#root .sports-division .sp-score-strip{background:#073e38}
+#root .sports-division .sp-turf{background:#073e38;padding-block:clamp(4rem,7vw,7rem)}
+#root .class-division .ndc-btn{border-radius:2rem}
+#root .ndc-hero .ndc-hero-meta{font-size:.85rem}
+#root .ndc-hero h1{font-size:clamp(3rem,6.25vw,6.5rem)}
+#root .ndc-hero h1 .ndc-word{font-size:inherit}
+#root .family-form .family-send{min-height:3rem;min-width:11rem}
+@media(max-width:420px){#root .sp-hero .sp-spotlights button{padding:.72rem}}
+@media(prefers-reduced-motion:no-preference){
+ #root .sp-hero .sp-spotlights button{transition:background .3s,color .3s,transform .3s}
+ #root .sp-hero .sp-spotlights button:hover{transform:translateY(-3px)}
+}

@@ -57,3 +57,12 @@
  .collage-hero .hero-footer{grid-row:4;align-items:flex-start;padding:16px 0 20px}
 }
 @media(prefers-reduced-motion:reduce){.collage-hero .collage-photo{will-change:auto}.collage-hero .collage-stage{transform:none!important}}
+
+/* The outgoing collage remains behind the incoming tile reveal. */
+.collage-hero .collage-layer{transition:none}
+.collage-hero .collage-layer.active{z-index:1}
+.collage-hero .collage-registration{z-index:2}
+@media (prefers-reduced-motion:no-preference){
+  .collage-hero .hero-desc{animation:programme-detail-in .46s var(--motion-ease) .16s backwards}
+  @keyframes programme-detail-in{from{opacity:0;translate:0 .45rem}}
+}

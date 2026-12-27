@@ -1,13 +1,3 @@
-/* Programme cards deliberately share a sticky top edge, with later cards above earlier ones. */
-.programme-stack{display:flex;flex-direction:column;position:relative;isolation:isolate;gap:clamp(24px,5vw,72px);padding-bottom:12px}
-.programme-stack .service{position:sticky;top:clamp(16px,4svh,36px)!important;align-self:stretch;transform-origin:center top;background:var(--navy);box-shadow:0 -14px 34px var(--navy-ae0,var(--navy));}
-.programme-stack .service:nth-child(1){z-index:1}
-.programme-stack .service:nth-child(2){z-index:2}
-.programme-stack .service:nth-child(3){z-index:3}
-.programme-stack .service:nth-child(4){z-index:4}
-.programme-stack .service:focus-within{outline:1px solid var(--focus)}
-@media(max-width:810px){.programme-stack .service{position:sticky!important;top:12px!important;gap:20px}}
-@media(max-height:680px) and (max-width:810px){.programme-stack .service{position:relative!important;top:auto!important}}
 /* Sports: a pinned stage with individual dropping portraits and a real two-sided turning sheet. */
 .scroll-catalogue{overflow:clip}
 .scroll-catalogue .catalogue-intro{margin-top:14px;color:var(--body-ink);font-size:15px}

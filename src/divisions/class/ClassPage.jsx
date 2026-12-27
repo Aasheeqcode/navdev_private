@@ -1,14 +1,16 @@
+﻿import {Lesson,FamilyForm} from '../../journeys';
 import React,{useEffect,useRef,useState} from 'react';
 import './class.css';
 
 const asset=(name)=>'/assets/class/'+name+'.webp';
 const filters=['All programmes','School tuition','Entrance prep','STEM & skills'];
 const courses=[
-  {name:'10th Tuition',category:'School tuition',label:'SCHOOL ACADEMICS',desc:'Build strong foundations for board examinations.',facts:'Grade 10 · Core subjects · Guided practice',img:'tuition10'},
-  {name:'11th Tuition',category:'School tuition',label:'HIGHER SECONDARY',desc:'Make the transition to higher-secondary subjects.',facts:'Grade 11 · Concept building · Study plan',img:'tuition11'},
+  {name:'Grades 1–9',category:'School tuition',label:'SCHOOL FOUNDATIONS',desc:'Read a word problem, draw it and explain the steps in your own words.',facts:'Grades 1–9 · Ask about subjects for your grade',img:'studio'},
+  {name:'10th Tuition',category:'School tuition',label:'SCHOOL ACADEMICS',desc:'Turn chapter revision into a plan for solving board-style questions.',facts:'Grade 10 · Core subjects · Guided practice',img:'tuition10'},
+  {name:'11th Tuition',category:'School tuition',label:'HIGHER SECONDARY',desc:'Connect new ideas in higher secondary to what you already know.',facts:'Grade 11 · Concept building · Study plan',img:'tuition11'},
   {name:'12th Tuition',category:'School tuition',label:'BOARD PREPARATION',desc:'Structured revision, practice and exam readiness.',facts:'Grade 12 · Revision plan · Exam practice',img:'tuition12'},
-  {name:'Robotics',category:'STEM & skills',label:'STEM & TECHNOLOGY',desc:'Explore engineering through practical STEM projects.',facts:'Hands-on STEM · Build, test and iterate',img:'stem'},
-  {name:'Coding',category:'STEM & skills',label:'TECHNOLOGY SKILLS',desc:'Learn computational thinking and programming basics.',facts:'Beginner-friendly · Logic · Projects',img:'coding'},
+  {name:'Robotics',category:'STEM & skills',label:'STEM & TECHNOLOGY',desc:'Design a working model, test it and improve one part at a time.',facts:'Hands-on STEM · Build, test and iterate',img:'stem'},
+  {name:'Coding',category:'STEM & skills',label:'TECHNOLOGY SKILLS',desc:'Write a loop, trace its output and fix a bug in a small project.',facts:'Beginner-friendly · Logic · Projects',img:'coding'},
   {name:'NEET Preparation',category:'Entrance prep',label:'COMPETITIVE EXAMS',desc:'Build concepts for medical entrance preparation.',facts:'Biology · Physics · Chemistry practice',img:'neet'},
   {name:'JEE Preparation',category:'Entrance prep',label:'COMPETITIVE EXAMS',desc:'Strengthen physics, chemistry and mathematics.',facts:'Maths · Physics · Chemistry problem-solving',img:'tuition12'}
 ];
@@ -36,8 +38,8 @@ function Header({openPanel}){
      <a className="ndc-group-mobile" href="/">NavDev Group ↗</a>
    </nav>
    <div className="ndc-nav-actions">
-    <div className="ndc-language"><span><Words text="EN" delay={210}/></span><span aria-hidden="true">|</span><button type="button" lang="ta" onClick={()=>openPanel('language')}><Words text="தமிழ்" delay={347}/></button></div>
-    <button type="button" className="ndc-signin" onClick={()=>openPanel('signin')}><Words text="Sign In" delay={240} duration={263} step={137}/></button>
+
+
     <button type="button" className="ndc-btn ndc-gold ndc-nav-cta" onClick={()=>openPanel('enquiry')}>Enquire Now</button>
    </div>
  </header>;
@@ -54,9 +56,9 @@ function CourseCard({course,index,onSelect}){
  </article>;
 }
 function ClassDialog({panel,course,close,openPanel}){
- const ref=useRef(null),[selected,setSelected]=useState(course?.name||''),[ready,setReady]=useState(false);
- useEffect(()=>{if(panel){setSelected(course?.name||'');setReady(false);if(!ref.current.open)ref.current.showModal()}else if(ref.current.open)ref.current.close()},[panel,course]);
- const title=panel==='course'?course?.name:panel==='centre'?'Explore centre support':panel==='language'?'Tamil language':panel==='signin'?'Parent sign-in':panel==='faq'?'FAQs & policies':panel==='application'?'Application process':'Contact NavDev Class';
+ const ref=useRef(null);
+ useEffect(()=>{if(panel){if(!ref.current.open)ref.current.showModal()}else if(ref.current.open)ref.current.close()},[panel,course]);
+ const title=panel==='course'?course?.name:panel==='centre'?'Explore centre support':panel==='faq'?'FAQs & policies':panel==='application'?'Application process':'Contact NavDev Class';
  return <dialog className="ndc-dialog" ref={ref} onClose={close} aria-labelledby="ndc-dialog-title" onClick={e=>{if(e.target===ref.current)close()}}>
    <div className="ndc-dialog-inner">
     <button type="button" aria-label="Close dialog" className="ndc-dialog-close" onClick={close}>×</button>
@@ -64,8 +66,8 @@ function ClassDialog({panel,course,close,openPanel}){
     {panel==='course'&&course&&<>
       <img className="ndc-dialog-image" src={asset(course.img)} alt=""/>
       <p className="ndc-dialog-label">{course.label}</p><p>{course.desc}</p><p><strong>{course.facts}</strong></p>
-      <div className="ndc-dialog-block"><h3>What you’ll work on</h3><p>Build core concepts through guided lessons, focused practice and progress check-ins.</p></div>
-      <div className="ndc-dialog-block"><h3>Your next steps</h3><p>Ask our team about fit, timings and available batches. Fees and batch availability are not confirmed in this preview.</p></div>
+      <div className="ndc-dialog-block"><h3>What you’ll work on</h3><p>{course.name==='Coding'?'Try writing instructions for a simple game. Test what happens when the score changes.':course.name==='Robotics'?'Break a design into parts. Predict what will move and compare the result with your plan.':course.category==='Entrance prep'?'Work through a timed question, compare methods and review the distractors that led to mistakes.':'Start with a worked example, tackle a similar question independently and explain the reasoning.'}</p></div>
+      <div className="ndc-dialog-block"><h3>Your next steps</h3><p>Ask our team about fit, timings and available batches. Confirm current fees and available places before applying.</p></div>
       <button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('enquiry',course)}>Enquire about {course.name}</button>
     </>}
     {panel==='centre'&&<>
@@ -74,20 +76,8 @@ function ClassDialog({panel,course,close,openPanel}){
       <div className="ndc-dialog-block"><h3>Programme availability</h3><p>Ask about grade fit, programme options and batch timings before you visit. Centre addresses and schedules are pending confirmation.</p></div>
       <button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('enquiry')}>Ask about availability</button>
     </>}
-    {panel==='enquiry'&&<>
-      <p>Tell us which programme or grade you’re exploring and the centre you prefer.</p>
-      <form className="ndc-form" onSubmit={e=>{e.preventDefault();setReady(true)}}>
-       <label>Programme<select aria-label="Programme" name="programme" required value={selected} onChange={e=>{setSelected(e.target.value);setReady(false)}}><option value="">Choose a programme</option>{courses.map(c=><option key={c.name}>{c.name}</option>)}<option>Not sure yet</option></select></label>
-       <label>Preferred location <span>(optional)</span><input placeholder="Enter your preferred area" onChange={()=>setReady(false)}/></label>
-       <label>Preferred timings <span>(optional)</span><input placeholder="e.g. weekday evenings" onChange={()=>setReady(false)}/></label>
-       <button className="ndc-btn ndc-gold" type="submit">Preview enquiry</button>
-       <small>This is a frontend preview. No enquiry is sent or stored.</small>
-       {ready&&<p className="ndc-form-status" role="status">Your {selected} enquiry preview is ready. It has not been sent. The admissions service must be connected before submission.</p>}
-      </form>
-    </>}
-    {panel==='signin'&&<><p>The parent portal is not connected in this frontend preview. No credentials are collected.</p><button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('enquiry')}>Ask about admissions</button></>}
-    {panel==='language'&&<p>The English preview is available. A complete Tamil version requires approved translated programme content.</p>}
-    {panel==='faq'&&<><div className="ndc-dialog-block"><h3>What are the fees and batch timings?</h3><p>Please confirm programme availability, fees and schedules with the admissions team.</p></div><div className="ndc-dialog-block"><h3>Privacy and application policy</h3><p>This preview does not send, store, or process admissions or payment information.</p></div><button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('enquiry')}>Talk to our team</button></>}
+    {panel==='enquiry'&&<FamilyForm division="Class" initial={course?.name} options={courses.map(c=>c.name)}/>}
+    {panel==='faq'&&<><div className="ndc-dialog-block"><h3>What are the fees and batch timings?</h3><p>Please confirm programme availability, fees and schedules with the admissions team.</p></div><div className="ndc-dialog-block"><h3>Privacy and application policy</h3><p>Only share your contact details here. Ask the centre for its application process before providing student records.</p></div><button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('enquiry')}>Talk to our team</button></>}
     {panel==='application'&&<><p>Choose a programme and check available batches with the admissions team. An enquiry is not a confirmed admission.</p><button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('enquiry',course)}>Explore admission options</button></>}
    </div>
  </dialog>;
@@ -106,17 +96,18 @@ export default function ClassPage(){
  },[]);
  return <div ref={root} className="class-division">
   <a className="ndc-skip" href="#class-main">Skip to content</a>
+  <Header openPanel={openPanel}/>
   <main id="class-main">
    <section className="ndc-hero ndc-reveal ndc-in" id="class-home" data-node-id="46:26">
     <div className="ndc-hero-image" aria-hidden="true"><img src={asset('studio')} alt="" fetchPriority="high"/></div>
     <div className="ndc-hero-overlay" aria-hidden="true"/>
-    <Header openPanel={openPanel}/>
+    <div className="division-nav-space" aria-hidden="true"/>
     <div className="ndc-hero-inner">
      <div className="ndc-hero-copy">
       <p className="ndc-kicker ndc-hero-kicker">NavDev Class</p>
-      <h1><HeadlineWords text="Tuition, Exam Prep" delay={0} duration={228} step={123} distance={24} blur={8}/><br/><HeadlineWords text="and STEM" delay={369} duration={228} step={123} distance={24} blur={8}/></h1>
-      <p className="ndc-hero-desc"><Words text="Explore small-group tuition, NEET and JEE prep, robotics and coding." delay={220} duration={100} step={52} distance={20} blur={5}/></p>
-      <div className="ndc-hero-actions"><a className="ndc-btn ndc-gold ndc-scale-in" style={{'--ndc-scale-delay':'480ms'}} href="#class-courses">Explore courses</a><button className="ndc-btn ndc-outline ndc-scale-in" style={{'--ndc-scale-delay':'580ms'}} type="button" onClick={()=>openPanel('enquiry')}>Enquire now</button></div>
+      <h1><HeadlineWords text="From “why?”" delay={0} duration={228} step={123} distance={24} blur={8}/><br/><HeadlineWords text="to “I get it.”" delay={369} duration={228} step={123} distance={24} blur={8}/></h1>
+      <p className="ndc-hero-desc"><Words text="Build understanding one problem at a time, from school maths to entrance exams and coding." delay={220} duration={100} step={52} distance={20} blur={5}/></p>
+      <div className="ndc-hero-actions"><a className="ndc-btn ndc-gold ndc-scale-in" style={{'--ndc-scale-delay':'480ms'}} href="#lesson">Try a lesson</a><button className="ndc-btn ndc-outline ndc-scale-in" style={{'--ndc-scale-delay':'580ms'}} type="button" onClick={()=>openPanel('enquiry')}>Enquire now</button></div>
       <p className="ndc-hero-meta">Grades 1–12 <span>·</span> JEE &amp; NEET <span>·</span> Robotics &amp; Coding</p>
      </div>
      <div className="ndc-collage" aria-label="NavDev Class learning environments">
@@ -127,16 +118,17 @@ export default function ClassPage(){
     </div>
    </section>
    <div className="ndc-ribbon" aria-label="Admissions information">
-    <div className="ndc-ribbon-track"><span>ADMISSIONS OPEN</span><span aria-hidden="true">✦</span><span>EXPLORE OUR PROGRAMMES</span><span aria-hidden="true">✦</span><span>ENQUIRE FOR FEES &amp; BATCHES</span><span aria-hidden="true">✦</span><span>FIND YOUR NEAREST CENTRE</span><span aria-hidden="true">✦</span></div>
+    <div className="ndc-ribbon-track"><span>SCHOOL TUITION</span><span aria-hidden="true">✦</span><span>NEET &amp; JEE</span><span aria-hidden="true">✦</span><span>ROBOTICS</span><span aria-hidden="true">✦</span><span>CODING</span><span aria-hidden="true">✦</span></div>
    </div>
    <section className="ndc-intro ndc-reveal" id="class-about" data-node-id="46:51">
-    <div className="ndc-wrap"><p className="ndc-kicker">About the Classes</p>
+    <div className="ndc-wrap"><p className="ndc-kicker">Our approach</p>
      <div className="ndc-intro-grid">
-      <h2><HeadlineWords text="What Your Child"/><br/><HeadlineWords text="Can Study" delay={475}/></h2>
-      <div className="ndc-intro-copy"><p>From everyday school subjects to ambitious entrance goals, NavDev Class helps students build strong foundations, ask better questions and make steady progress.</p><div className="ndc-gold-rule"/><p className="ndc-muted">Clear explanations. Thoughtful practice. Support that follows the student.</p></div>
+      <h2><HeadlineWords text="Beyond the"/><br/><HeadlineWords text="right answer." delay={475}/></h2>
+      <div className="ndc-intro-copy"><p>Getting a sum right is a start. Can your child spot the same idea in a new question, explain each step and catch a mistake? That’s the understanding we work towards.</p><div className="ndc-gold-rule"/><p className="ndc-muted">Bring a recent question they found difficult. It’s a good place to start a conversation with a teacher.</p></div>
      </div>
     </div>
    </section>
+   <Lesson enquire={name=>openPanel('enquiry',{name})}/>
    <section className="ndc-catalogue ndc-reveal" id="class-courses" data-node-id="46:57">
     <div className="ndc-wrap">
      <p className="ndc-kicker">Browse by Subject</p>
@@ -152,7 +144,7 @@ export default function ClassPage(){
    </section>
    <section className="ndc-centre ndc-reveal" id="class-centres">
     <div className="ndc-wrap ndc-centre-grid">
-     <div><p className="ndc-kicker">LEARNING, CLOSER TO HOME</p><h2><HeadlineWords text="Find your nearest centre" duration={242} step={126}/></h2><p className="ndc-muted">Explore available programmes and speak with the team about batches, schedules and fees.</p>
+     <div><p className="ndc-kicker">LEARNING, CLOSER TO HOME</p><h2><HeadlineWords text="Plan a centre visit" duration={242} step={126}/></h2><p className="ndc-muted">Explore available programmes and speak with the team about batches, schedules and fees.</p>
       <div className="ndc-centre-panel"><h3>Visit a NavDev Class centre</h3><p>Ask about programme availability, timings and admission support at your preferred location.</p><button type="button" className="ndc-btn ndc-gold" onClick={()=>openPanel('centre')}>Explore centres</button></div>
      </div>
      <button className="ndc-centre-photo" type="button" aria-label="Explore NavDev learning centres" onClick={()=>openPanel('centre')}><img src={asset('centre')} loading="lazy" alt="Students working together in a bright learning studio"/></button>
@@ -165,8 +157,8 @@ export default function ClassPage(){
     <div><h3>Explore</h3><a href="#class-courses">Courses</a><a href="#class-centres">Centres</a><a href="#class-about">About NavDev</a></div>
     <div><h3>Admissions</h3><button onClick={()=>openPanel('enquiry')}>Enquire</button><button onClick={()=>openPanel('application')}>Application process</button><button onClick={()=>openPanel('enquiry')}>Fee information</button></div>
     <div><h3>Support</h3><a href="#class-contact">Contact</a><button onClick={()=>openPanel('faq')}>FAQs</button><button onClick={()=>openPanel('faq')}>Policies</button></div>
-    <div><h3>Language</h3><span>English</span><button lang="ta" onClick={()=>openPanel('language')}>தமிழ்</button></div>
-   </div><div className="ndc-footer-legal"><p>© NavDev Class. All rights reserved.</p><p>Confirm programme availability, fees and any ratings before publication.</p></div>
+    <div><h3>Try it</h3><a href="#lesson">Sample lesson</a></div>
+   </div><div className="ndc-footer-legal"><p>© NavDev Class. All rights reserved.</p><p>Tuition, entrance preparation and STEM.</p></div>
   </div></footer>
   <ClassDialog panel={panel} course={course} close={close} openPanel={openPanel}/>
  </div>;
