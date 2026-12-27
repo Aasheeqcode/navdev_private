@@ -28,12 +28,13 @@ import {asset,programmes,gallery,sports,athletes} from './content';
 
 const Arrow=({direction='right'})=><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={direction==='left'?'M19 12H5m7-7-7 7 7 7':'M5 12h14m-7-7 7 7-7 7'}/></svg>;
 import './group.css';
+import './mobile.css';
 import {GroupNav,Manifesto,Match,Approach,Foundation,Locations,Updates,FAQ,Enquiry,names,foundationPage} from './group.jsx';
 const pad=n=>String(n).padStart(2,'0');
 function Button({children,className='',...props}){return <AstryxButton label={String(children)} variant="primary" size="lg" endContent={<Arrow/>} className={'button nd-action '+className} {...props}/>}
 const slides=[
- {id:'group',label:'NavDev',title:'One childhood.',line:'A world of possibilities.',desc:'From their first day at preschool to their first match, find the right support for your child.',hero:[programmes[1].hero[2],programmes[2].hero[1],programmes[0].hero[2]],photo:programmes[0].photo},
- ...programmes.map((p,i)=>({...p,label:names[i],title:['Curiosity becomes confidence.','Little steps. Big discoveries.','More than a game.','Opportunity changes everything.'][i],desc:['Build understanding in maths, science, coding and spoken English.','Explore a preschool day filled with stories, play and discovery.','Develop confidence and teamwork through football, tennis, chess or kabaddi.','Help more children access meals, learning materials and support with school fees.'][i]}))
+ {id:'group',label:'NavDev',title:'One childhood.',line:'A world of possibilities.',desc:'Find preschool, tuition, sports and school support for your child.',hero:[programmes[1].hero[2],programmes[2].hero[1],programmes[0].hero[2]],photo:programmes[0].photo},
+ ...programmes.map((p,i)=>({...p,label:names[i],title:['Curiosity becomes confidence.','Little steps. Big discoveries.','More than a game.','A chance to learn.'][i],desc:['Explore school tuition, exam preparation, robotics and coding.','Explore a preschool day filled with stories, play and discovery.','Try football, tennis, chess or kabaddi with a coach.','Help children stay in school with books, uniforms and support for fees.'][i]}))
 ];
 const tamilSlides=[
  ['ஒரு குழந்தைப் பருவம்.','எண்ணற்ற வாய்ப்புகள்.','ஆரம்பக் கல்வி, பயிற்சி வகுப்புகள், விளையாட்டு மற்றும் சமூக ஆதரவு.'],
@@ -44,7 +45,19 @@ const tamilSlides=[
 ];
 function Hero({ta}){
  const [active,setActive]=useState(0), [paused,setPaused]=useState(false), [manual,setManual]=useState(false);
- const canvas=useRef(null);
+ const canvas=useRef(null),swipe=useRef(null);
+ function navigate(step){
+  setActive(i=>(i+step+slides.length)%slides.length);setManual(true);
+ }
+ function beginSwipe(e){
+  swipe.current=!touchExplore&&e.touches.length===1?e.touches[0]:null;
+ }
+ function finishSwipe(e){
+  const start=swipe.current,end=e.changedTouches[0];swipe.current=null;
+  if(!start||!end||touchExplore)return;
+  const dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5)navigate(dx<0?1:-1);
+ }
  useCarouselTiles(canvas,active);
  const [touchExplore,setTouchExplore]=useState(false);
  const world=useHeroCollage(canvas,active,touchExplore,()=>setManual(true));
@@ -96,22 +109,23 @@ function Hero({ta}){
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
   </button>
  </div>
- <div ref={canvas} className={'collage-stage'+(touchExplore?' touch-exploring':'')} tabIndex={0} role="region" aria-label="Explorable photo collage. Drag to pan in any direction or use arrow keys. Home resets the view."><div className="collage-world" aria-hidden="true">
+ <div ref={canvas} onTouchStart={beginSwipe} onTouchEnd={finishSwipe} onTouchCancel={()=>{swipe.current=null}} className={'collage-stage'+(touchExplore?' touch-exploring':'')} tabIndex={0} role="region" aria-label="Explorable photo collage. Drag to pan in any direction or use arrow keys. Home resets the view."><div className="collage-world" aria-hidden="true">
  <div className="ghost-word">{['Together','Learn','Play','Grow','Give'][active]}<br/>NavDev</div><div className="world-ghost world-ghost-left">Learn<br/>NavDev</div><div className="world-ghost world-ghost-right">Play<br/>NavDev</div><div className="world-ghost world-ghost-above">Grow<br/>NavDev</div><div className="world-ghost world-ghost-below">Give<br/>NavDev</div>
  {slides.map((p,index)=><div className={'collage-layer '+p.id+(active===index?' active':'')} key={p.id} >
  {collageFor(p,index).map(([name,caption],j)=><figure className={'collage-photo photo-'+j} key={name+'-'+j}><img src={asset(name)} alt="" loading={index===active?'eager':'lazy'} fetchPriority={index===active&&j<3?'high':'auto'} decoding="async"/></figure>)}
  {worldTiles(p,index).map(t=><figure key={t.key} className="collage-photo world-extra" style={{'--tile-left':t.left+'%','--tile-top':t.top+'%','--tile-width':t.width+'%','--tile-height':t.height+'%','--rot':t.rot+'deg'}}><img src={asset(t.item[0])} alt="" loading="lazy" fetchPriority="low" decoding="async"/></figure>)}
  </div>)}
  <span className="collage-registration" aria-hidden="true">+</span></div></div>
- <div className="hero-copy" key={selected.id}>
+ <div className="hero-copy" data-slide={selected.id} key={selected.id}>
   <p className="overline">{active===0?'NavDev Group':'NavDev '+selected.label}</p>
   <h1>{ta?tamilSlides[active][0]:selected.title}{!active&&<em>{ta?tamilSlides[0][1]:selected.line}</em>}</h1>
   <p className="hero-desc">{ta?tamilSlides[active][2]:selected.desc}</p>
-  <div className="actions"><Button href={active?divisionHref[selected.id]:'#programmes'}>{ta?'மேலும் அறிய':'Explore '+(active?selected.label:'programmes')}</Button>
+  <div className="actions"><Button href={active?divisionHref[selected.id]:'#match'}>{ta?'மேலும் அறிய':(active?'Explore '+selected.label:'Find a programme')}</Button>
   <a href="#locations" className="group-link">{ta?'மையங்கள்':'Find a centre'} ↗</a></div>
  </div>
- <div className="hero-footer"><div className="programme-switch" aria-label="Select collage programme">
- {slides.map((p,i)=><button key={p.id} className={active===i?'current':''} aria-pressed={active===i} onClick={()=>{setActive(i);setManual(true)}}>{i?p.label:'Group'}</button>)}</div>
+ <div className="hero-footer"><button className="mobile-slide-arrow" aria-label="Previous slide" onClick={()=>navigate(-1)}><Arrow direction="left"/></button><div className="programme-switch" aria-label="Select collage programme" role="group">
+ {slides.map((p,i)=><button key={p.id} className={active===i?'current':''} aria-pressed={active===i} aria-label={i?p.label:"NavDev Group"} onClick={()=>{setActive(i);setManual(true)}}><span>{i?p.label:'Group'}</span></button>)}</div>
+ <button className="mobile-slide-arrow" aria-label="Next slide" onClick={()=>navigate(1)}><Arrow/></button>
  <button className="pause" aria-label={manual?'Play collage slideshow':'Pause collage slideshow'} onClick={()=>{setPaused(false);setManual(v=>!v)}}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={manual?'M6 3v18l15-9z':'M6 4h4v16H6zm8 0h4v16h-4z'}/></svg></button>
  </div>
  </div></section>
@@ -153,10 +167,10 @@ function Gallery(){
   </dialog>
   </div>}
 const pathways={
-  class:{name:'Class',hint:'Tuition & skills',title:'Small-group tuition',detail:'Build confidence in maths, science, coding and spoken English with regular feedback for parents.',link:'Explore classes'},
-  school:{name:'Preschool',hint:'Early learning',title:'Learning through play',detail:'See how stories, art and hands-on activities shape a typical preschool day. Ask about age groups and visits.',link:'Visit preschool'},
-  sports:{name:'Sports',hint:'Coaching & training',title:'Find a sport to try',detail:'Compare football, tennis, chess and kabaddi coaching, then ask about a trial at your nearest centre.',link:'Explore sports'},
-  foundation:{link:'Explore Foundation',name:'Foundation',hint:'School support',title:'Help a child stay in school',detail:'Find out about scholarships, meals and learning kits, or ask how to sponsor a child or volunteer.'}
+  class:{name:'Class',hint:'Tuition & skills',title:'Small-group tuition',detail:'Explore school tuition, JEE and NEET preparation, robotics and coding.',link:'Explore classes'},
+  school:{name:'Preschool',hint:'Early learning',title:'Learning through play',detail:'See how stories, art and play shape a preschool day, then plan your visit.',link:'Visit preschool'},
+  sports:{name:'Sports',hint:'Coaching & training',title:'Find a sport to try',detail:'Compare football, tennis, chess and kabaddi coaching. Find a group that fits.',link:'Explore sports'},
+  foundation:{link:'Explore Foundation',name:'Foundation',hint:'School support',title:'Help a child stay in school',detail:'Explore scholarships and school supplies, or find a way to volunteer.'}
 };
 
 function Programmes({ta,enquire}){
@@ -210,8 +224,8 @@ function Programmes({ta,enquire}){
           {programmes.map((p,i)=><button type="button" className="finder-option" key={p.id}
             aria-pressed={active===i} aria-controls="finder-feature" onClick={()=>select(i)}>
             <small>{pad(i+1)}</small>
-            <span>{pathways[p.id].name}</span>
-            <small>{pathways[p.id].hint}</small>
+            <span>{ta?['வகுப்புகள்','மழலையர் பள்ளி','விளையாட்டு','அறக்கட்டளை'][i]:pathways[p.id].name}</span>
+            <small>{ta?['பாடங்கள்','ஆரம்பக் கல்வி','பயிற்சி','கல்வி உதவி'][i]:pathways[p.id].hint}</small>
             <Arrow/>
           </button>)}
         </div>
@@ -249,11 +263,7 @@ function App(){
   document.documentElement.lang=ta?'ta':'en';
   try{localStorage.setItem('navdev-language',ta?'ta':'en')}catch{}
  },[ta]);
- useEffect(()=>{
-  if(!foundationPage)return;
-  document.title='NavDev Foundation | Education and community support';
-  document.querySelector('meta[name="description"]').content='Explore scholarships, learning materials and volunteering with NavDev Foundation.';
- },[]);
+
  function enquire(label,values={}){
   setLead({programme:label==='School'?'Preschool':label,...values});
   document.getElementById('contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -281,7 +291,7 @@ function App(){
    </>}
    <Enquiry ta={ta} lead={lead} setLead={setLead}/>
   </main>
-  <NavDevFooter/>
+  <NavDevFooter site={foundationPage?"foundation":"org"}/>
  </>
 }
 
@@ -293,8 +303,7 @@ if(foundationPage){
 if(division){
   document.getElementById('navdev-preloader')?.remove();
   document.documentElement.dataset.division=division.id;
-  document.title=division.title+' | NavDev';
-  document.querySelector('meta[name="description"]')?.setAttribute('content',division.description);
+
 }
 const DivisionPage=division?.Page;
 createRoot(document.getElementById('root')).render(<Theme theme={themes[defaultThemeSlug]}>

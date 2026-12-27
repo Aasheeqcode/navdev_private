@@ -1,4 +1,5 @@
-﻿import {Lesson,FamilyForm} from '../../journeys';
+﻿import {ContactLinks} from '../../contact-links.jsx';
+import {Lesson,FamilyForm} from '../../journeys';
 import React,{useEffect,useRef,useState} from 'react';
 import './class.css';
 
@@ -88,7 +89,7 @@ export default function ClassPage(){
  const openPanel=(next,selectedCourse=null)=>{setCourse(selectedCourse);setPanel(next)};
  const close=()=>{setPanel(null);setCourse(null)};
  useEffect(()=>{
-   document.title='NavDev Class — Tuition, Exam Prep and STEM';
+
    if(!root.current)return;
    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ndc-in');observer.unobserve(entry.target)}}),{threshold:0.08});
    root.current.querySelectorAll('.ndc-reveal:not(.ndc-in)').forEach(el=>observer.observe(el));
@@ -132,7 +133,7 @@ export default function ClassPage(){
    <section className="ndc-catalogue ndc-reveal" id="class-courses" data-node-id="46:57">
     <div className="ndc-wrap">
      <p className="ndc-kicker">Browse by Subject</p>
-     <div className="ndc-catalogue-title"><h2><HeadlineWords text="Explore our programmes" delay={120} duration={304} step={158}/></h2><button type="button" className="ndc-view-all" onClick={()=>setFilter(filters[0])}>View all programmes <span aria-hidden="true">→</span></button></div>
+     <div className="ndc-catalogue-title"><h2><HeadlineWords text="Explore our programmes" delay={120} duration={304} step={158}/></h2>{filter!==filters[0]&&<button type="button" className="ndc-view-all" onClick={()=>setFilter(filters[0])}>View all programmes <span aria-hidden="true">→</span></button>}</div>
      <p className="ndc-muted">A focused selection of academic support and future-ready skills.</p>
      <div className="ndc-filters" aria-label="Filter programmes">{filters.map(name=><button className={filter===name?'ndc-filter ndc-active':'ndc-filter'} type="button" key={name} aria-pressed={filter===name} onClick={()=>setFilter(name)}>{name}</button>)}</div>
      <div className="ndc-grid">{courses.map((c,index)=>(filter===filters[0]||filter===c.category)&&<CourseCard key={c.name} course={c} index={index} onSelect={selected=>openPanel('course',selected)}/>)}</div>
@@ -156,9 +157,9 @@ export default function ClassPage(){
    <div className="ndc-footer-grid"><div className="ndc-footer-brand"><a href="/">NavDev Class</a><p>Learn better. Build confidence. Go further.</p><a href="/" className="ndc-group-link">← NavDev Group</a></div>
     <div><h3>Explore</h3><a href="#class-courses">Courses</a><a href="#class-centres">Centres</a><a href="#class-about">About NavDev</a></div>
     <div><h3>Admissions</h3><button onClick={()=>openPanel('enquiry')}>Enquire</button><button onClick={()=>openPanel('application')}>Application process</button><button onClick={()=>openPanel('enquiry')}>Fee information</button></div>
-    <div><h3>Support</h3><a href="#class-contact">Contact</a><button onClick={()=>openPanel('faq')}>FAQs</button><button onClick={()=>openPanel('faq')}>Policies</button></div>
+    <div><h3>Support</h3><a href="#class-contact">Contact</a><button onClick={()=>openPanel('faq')}>FAQs</button></div>
     <div><h3>Try it</h3><a href="#lesson">Sample lesson</a></div>
-   </div><div className="ndc-footer-legal"><p>© NavDev Class. All rights reserved.</p><p>Tuition, entrance preparation and STEM.</p></div>
+   </div><ContactLinks site="class"/><div className="ndc-footer-legal"><p>© {new Date().getFullYear()} NavDev Class. All rights reserved.</p><p>Tuition, entrance preparation and STEM.</p></div>
   </div></footer>
   <ClassDialog panel={panel} course={course} close={close} openPanel={openPanel}/>
  </div>;

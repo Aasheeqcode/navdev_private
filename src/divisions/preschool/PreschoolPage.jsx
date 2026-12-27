@@ -1,4 +1,5 @@
-﻿import {VisitPlan,FamilyForm} from '../../journeys';
+﻿import {ContactLinks} from '../../contact-links.jsx';
+import {VisitPlan,FamilyForm} from '../../journeys';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import './preschool.css';
@@ -324,7 +325,7 @@ export default function PreschoolPage(){
         <FamilyForm division="Preschool" initial={selected} options={programmeCards.map(x=>x[0])} topics={topics}/>
       </div></section>
     </main>
-    <footer className="ps-footer"><div className="ps-wrap"><div className="ps-footer-grid"><div><Brand footer/><p>Daycare and preschool programmes.</p><a href="/" className="ps-back-org">Back to NavDev Group ↗</a></div><div><p className="ps-footer-label">PROGRAMMES</p>{programmeCards.map(([name])=><a key={name} href={'#ps-programme-'+name.toLowerCase()}>{name}</a>)}</div><div><p className="ps-footer-label">FAMILIES</p><a href="#ps-day">A day with us</a><a href="#ps-admissions">Admissions</a><a href="#ps-visit">Enquiries</a></div><div><p className="ps-footer-label">GET IN TOUCH</p><a href="#ps-visit">Contact admissions</a><a href="#ps-care">Privacy &amp; child safety</a></div></div><div className="ps-legal"><span>© 2026 NavDev International Pre-School</span><span>A little world of possibility.</span></div></div></footer>
+    <footer className="ps-footer"><div className="ps-wrap"><div className="ps-footer-grid"><div><Brand footer/><p>Daycare and preschool programmes.</p><a href="/" className="ps-back-org">Back to NavDev Group ↗</a></div><div><p className="ps-footer-label">PROGRAMMES</p>{programmeCards.map(([name])=><a key={name} href={'#ps-programme-'+name.toLowerCase()}>{name}</a>)}</div><div><p className="ps-footer-label">FAMILIES</p><a href="#ps-day">A day with us</a><a href="#ps-admissions">Admissions</a><a href="#ps-visit">Enquiries</a></div><div><p className="ps-footer-label">GET IN TOUCH</p><a href="#ps-visit">Contact admissions</a><a href="#ps-care">Privacy &amp; child safety</a></div></div><ContactLinks site="preschool"/><div className="ps-legal"><span>© {new Date().getFullYear()} NavDev International Pre-School</span><span>A little world of possibility.</span></div></div></footer>
 
   </div>
 }

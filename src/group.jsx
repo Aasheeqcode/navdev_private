@@ -1,4 +1,5 @@
-﻿import {attribution} from './journeys';
+﻿import {EmailDraft} from './contact-links.jsx';
+import {attribution} from './journeys';
 import React,{useState,useEffect,useRef} from 'react';
 import {Button as Action} from '@astryxdesign/core/Button';
 import {asset,programmes,branches,gallery,news} from './content';
@@ -15,7 +16,11 @@ const paths=['Tuition & skills','Early learning','Coaching & clubs','Education s
 export function GroupNav({ta,toggle}){
  const [open,setOpen]=useState(false),[panel,setPanel]=useState('');
  const bar=useRef(null);
- function close(){setPanel('');setOpen(false)}
+ const [query,search]=useState('');
+ const labels=ta?['வகுப்புகள்','மழலையர் பள்ளி','விளையாட்டு','அறக்கட்டளை']:names;
+ const keywords=['tuition mathematics maths english science coding robotics classes neet jee exam prep stem கணிதம் வகுப்பு பயிற்சி','preschool school daycare nursery lkg ukg early years play group படிப்பு பள்ளி','sports training badminton pickleball volleyball basketball cricket court turf football tennis chess kabaddi coaching கால்பந்து சதுரங்கம் கபடி','foundation scholarship school support volunteer donate education உதவி நன்கொடை'];
+ const shown=programmes.map((p,i)=>({...p,i})).filter(({i})=>(labels[i]+' '+paths[i]+' '+keywords[i]).toLowerCase().includes(query.trim().toLowerCase()));
+ function close(){setPanel('');setOpen(false);search('')}
  useEffect(()=>{
   const away=e=>{if(!bar.current.contains(e.target))close()};
   const key=e=>{if(e.key==='Escape')close()};
@@ -23,23 +28,29 @@ export function GroupNav({ta,toggle}){
   return ()=>{document.removeEventListener('pointerdown',away);document.removeEventListener('keydown',key)};
  },[]);
  const togglePanel=(id,label)=><button type="button" aria-expanded={panel===id} aria-controls={id} onClick={()=>setPanel(panel===id?'':id)}>{label} <span aria-hidden="true">⌄</span></button>;
- return <header className="nav-shell group-bar" ref={bar} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))close()}}>
+ return <header className="nav-shell group-bar" ref={bar} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}>
  <nav className="navbar" aria-label="Main navigation" onClick={e=>{if(e.target.closest('a'))close()}}>
  <a className="brand" href={home||'#home'}><span className="mark">N</span>NavDev</a>
- <button className="menu-toggle" aria-expanded={open} aria-controls="navigation" onClick={()=>open?close():setOpen(true)}>{open?'Close':'Menu'}</button>
- <div className={'nav-links '+(open?'open':'')} id="navigation">
+ <button className="mobile-lang" lang={ta?'en':'ta'} onClick={()=>{toggle();close()}}>{ta?'English':'தமிழ்'}</button>
+ <button className="mobile-programmes" aria-expanded={panel==='divisions'} aria-controls="divisions" onClick={()=>{close();if(panel!=='divisions')setPanel('divisions')}}>{ta?'பிரிவுகள்':'Programmes'} <span aria-hidden="true">⌄</span></button>
+ <button className="menu-toggle" aria-label={open?'Close menu':'Menu'} aria-expanded={open} aria-controls="navigation" onClick={()=>{close();setOpen(!open)}}>
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8"><path d={open?'M5 5L19 19M5 19 19 5':'M3 8h18M3 16h18'}/></svg></button>
+ <div className={'nav-links '+(open?'open':panel==='divisions'?'quick-programmes':'')} id="navigation">
  {foundationPage&&<a href="#help">{ta?'உதவி':'Get involved'}</a>}
  <a href={home+'#about'}>{ta?'எங்களைப் பற்றி':'About'}</a>
  {togglePanel('divisions',ta?'பிரிவுகள்':'Programmes')}
  <div id="divisions" className="nav-pop" hidden={panel!=='divisions'}>
- {programmes.map((p,i)=><a href={divisionHref[p.id]} key={p.id}>{picture(p.photo)}<strong>{names[i]}</strong><small>{paths[i]}</small></a>)}
- <a href={home+'#match'}>Find a programme ↗</a></div>
+ <input type="search" aria-label={ta?'பிரிவைத் தேடுங்கள்':'Search programmes'} placeholder={ta?'பாடம் அல்லது விளையாட்டு':'Search by subject or sport'} value={query} onChange={e=>search(e.target.value)}/>
+ {shown.map(({id,photo,i})=><a href={divisionHref[id]} key={id}>{picture(photo)}<strong>{labels[i]}</strong><small>{ta?['பாடங்கள் மற்றும் திறன்கள்','ஆரம்பக் கல்வி','பயிற்சி','கல்வி உதவி'][i]:paths[i]}</small></a>)}
+ {!shown.length&&<p role="status">{ta?'பொருத்தம் இல்லை':'No match yet. Try the programme finder.'}</p>}
+ <a href={home+'#match'}>{ta?'எது பொருத்தம்?':'Help me choose'} ↗</a></div>
  <a href={home+'#locations'}>{ta?'மையங்கள்':'Centres'}</a>
  {togglePanel('community',ta?'சமூகம்':'Community')}
  <div id="community" className="nav-pop" hidden={panel!=='community'}>
- {Object.entries({life:'Life at NavDev',stories:'Parent stories',news:'News & events',faq:'FAQs'}).map(([key,label])=><a key={key} href={home+'#'+key}>{label}</a>)}
- <a href="/foundation#help">Support &amp; giving ↗</a></div>
- <button onClick={toggle} lang={ta?'en':'ta'}>{ta?'English':'தமிழ்'}</button></div>
+ {Object.entries({life:'Life at NavDev',stories:'Parent stories',news:'News & events',faq:'FAQs'}).map(([key,label])=><a key={key} href={home+'#'+key}>{ta?({life:'நவ்தேவ் வாழ்க்கை',stories:'பெற்றோர் அனுபவங்கள்',news:'செய்திகள்',faq:'கேள்விகள்'})[key]:label}</a>)}
+ <a href="/foundation#help">{ta?'கல்வி உதவி':'Support & giving'} ↗</a></div>
+ <a className="mobile-contact" href="#contact">{ta?'தொடர்பு':'Enquire now'} ↗</a>
+ <button className="desktop-lang" onClick={toggle} lang={ta?'en':'ta'}>{ta?'English':'தமிழ்'}</button></div>
  <CTA className="button nd-action nav-trial" href="#contact">{ta?'தொடர்பு':'Enquire now'}</CTA>
  </nav></header>
 }
@@ -74,7 +85,7 @@ export function Match({ta,enquire}){
  return <section className="section match" id="match" data-motion="blend"><div className="wrap group-split">
  <div className="match-intro">
   <p className="overline">{ta?'வழிகாட்டி':'Programme finder'}</p>
-  <h2>{ta?'உங்கள் குழந்தைக்கு எது பொருத்தம்?':<>Find their <em>perfect fit.</em></>}</h2>
+  <h2>{ta?'உங்கள் குழந்தைக்கு எது பொருத்தம்?':<>Find the <em>right fit.</em></>}</h2>
   <div className="snapshots" aria-hidden="true">
    {[programmes[1].hero[0][0],programmes[0].hero[0][0],gallery[1][0]].map((photo,i)=><div key={photo}>{picture(photo)}</div>)}
    <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path d="M4 60 Q43 82 47 42 C52 -6 6 26 40 40 Q67 53 92 12 M66 16l27-6-3 27"/></svg>
@@ -194,13 +205,16 @@ export function Updates({ta}){
  const [index,setIndex]=useState(0);
  const dialog=useRef(null);
  const photos=[programmes[2].hero[1][0],gallery[4][0],programmes[0].hero[0][0],programmes[3].hero[2][0]];
+ const titles=ta?['விளையாட்டு நாள்','பெற்றோர் ஆசிரியர் சந்திப்பு','நிரலாக்கக் குழு','கல்வி உதவித்தொகை செய்திகள்']:['Annual sports day','Parent–teacher fair','Coding club for Grades 6–9','Scholarship updates'];
+ const tags=ta?['14 ஜனவரி','02 பிப்ரவரி','தொடக்கம்','அறக்கட்டளை']:news.map(item=>item[0]);
+ const descriptions=ta?['ஓட்டப்பந்தயம், சதுரங்கம் மற்றும் கபடி போட்டிகளில் குடும்பத்தினருடன் பங்கேற்கலாம்.','மாணவர்களின் படைப்புகளைப் பார்த்து ஆசிரியர்களுடன் உரையாடலாம்.','6 முதல் 9 ஆம் வகுப்பு மாணவர்கள் ஒரு செயலியை உருவாக்கக் கற்கலாம்.','கல்வி உதவித்தொகை மற்றும் விண்ணப்ப முறை பற்றி அறக்கட்டளையிடம் கேளுங்கள்.']:news.map((item,i)=>i===3?'Ask the Foundation team about available scholarships and how to apply.':item[2]);
  return <section className="section updates" id="news" data-motion="blend"><div className="wrap">
  <h2>{ta?'நவ்தேவ் நிகழ்வுகள்':'News & events.'}</h2>
  <p className="note">{ta?'மாதிரி நிகழ்வுகள். தேதிகள் உறுதிப்படுத்தப்படவில்லை.':'Sample events · Dates to be confirmed.'}</p>
  <div className="dispatches">{news.map(([tag,title],i)=><button key={title} onClick={()=>{setIndex(i);dialog.current.showModal()}}>
- {picture(photos[i])}<small>{tag} ↗</small><strong>{title}</strong></button>)}</div>
+ {picture(photos[i])}<small>{tags[i]}</small><strong>{titles[i]}</strong><span aria-hidden="true">↗</span></button>)}</div>
  <dialog ref={dialog} className="dispatch"><button aria-label="Close" onClick={()=>dialog.current.close()}>×</button>
- {picture(photos[index])}<p>Sample event · {news[index][0]}</p><h3>{news[index][1]}</h3><p>{index===3?'Ask the Foundation team about available scholarships and how to apply.':news[index][2]}</p></dialog>
+ {picture(photos[index])}<p>{ta?'மாதிரி நிகழ்வு':'Sample event'} · {tags[index]}</p><h3>{titles[index]}</h3><p>{descriptions[index]}</p></dialog>
  </div></section>
 }
 const faqs=[
@@ -222,9 +236,11 @@ export function Enquiry({ta,lead,setLead}){
  useEffect(()=>{setDraft('');setStatus('')},[lead]);
  async function submit(e){
    e.preventDefault();
+   if(status==='pending'||status==='sent')return;
    const data={...Object.fromEntries(new FormData(e.currentTarget)),...(endpoint?attribution():{})};
    if(!endpoint){
-     setDraft(Object.entries(data).filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n'));return;
+     setStatus('ready');
+   setDraft(Object.entries(data).filter(([,v])=>v).map(([k,v])=>k+': '+v).join('\n'));return;
    }
    setStatus('pending');
    try{
@@ -238,16 +254,16 @@ export function Enquiry({ta,lead,setLead}){
  <h2>{ta?'உங்கள் குழந்தையின் அடுத்த படி.':foundationPage?'How can we help?':<>Let’s find what makes your child <em>shine.</em></>}</h2>
  <p>{endpoint?(ta?'எப்போது பேசலாம் என்று தெரிவிக்கவும்.':'Tell us when to reach you and what you’d like to explore.'):(ta?'விசாரணையைத் தயாரித்து நகலெடுக்கலாம். இந்தப் பக்கம் தகவல்களை அனுப்பாது.':'Prepare a message to share. Nothing is sent automatically.')}</p></div>
  <form onSubmit={submit} onChange={()=>{setDraft('');setStatus('')}}>
- <label>{ta?'பெயர்':'Your name'}<input name="Name" required autoComplete="name"/></label>
- <label>{ta?'தொலைபேசி எண்':'Mobile number'}<input type="tel" name="Phone" autoComplete="tel" pattern="[+]?[0-9 ]{7,18}" required/></label>
+ <label>{ta?'பெயர்':'Your name'}<input name="Name" pattern=".*\S.*" placeholder={ta?'முழுப் பெயர்':'Full name'} required autoComplete="name"/></label>
+ <label>{ta?'தொலைபேசி எண்':'Mobile number'}<input type="tel" name="Phone" autoComplete="tel" pattern="[+]?(?:[0-9] *){7,15}" maxLength={22} placeholder="+91 98765 43210" title="Enter 7 to 15 digits, with an optional country code" required/></label>
  {foundationPage?<input type="hidden" name="Programme" value="Foundation"/>:<> <label>{ta?'பிரிவு':'Programme'}<select name="Programme" value={lead.programme||''} required onChange={e=>setLead({...lead,programme:e.target.value})}><option value="">{ta?'தேர்வு செய்க':'Choose a division'}</option>{programmes.map((p,i)=><option key={p.id} value={names[i]}>{names[i]}</option>)}</select></label>
  <label>{ta?'வயது':'Age group'}<select name="Age" value={lead.age||''} onChange={e=>setLead({...lead,age:e.target.value})}><option value="">{ta?'விருப்பம்':'Optional'}</option>{ages.map(age=><option key={age}>{age}</option>)}</select></label></>}
- <label>{ta?'நகரம்':'City or area'}<input name="Location" value={lead.city||''} onChange={e=>setLead({...lead,city:e.target.value})}/></label>
+ <label>{ta?'நகரம்':'City or area'}<input name="Location" placeholder={ta?'நகரம் அல்லது பகுதி':'Town or neighbourhood'} value={lead.city||''} onChange={e=>setLead({...lead,city:e.target.value})}/></label>
  <label>{ta?'அழைக்க ஏற்ற நேரம்':'Best time to call'}<input name="Callback" placeholder={ta?'மாலை 5 மணிக்குப் பிறகு':'After 5 pm'}/></label>
- <label className="wide">{ta?'உங்கள் கேள்வி':'What would you like to ask?'}<textarea name="Message" rows="2" value={lead.questions||''} onChange={e=>setLead({...lead,questions:e.target.value})}/></label>
+ <label className="wide">{ta?'உங்கள் கேள்வி':'What would you like to ask?'}<textarea name="Message" placeholder={ta?'கட்டணம் அல்லது நேரம்':'Fees, timings or availability'} rows="2" value={lead.questions||''} onChange={e=>setLead({...lead,questions:e.target.value})}/></label>
  <label className="wide permission"><input name="Consent" type="checkbox" value="Yes" required/>{ta?'இந்த விசாரணை பற்றி என்னைத் தொடர்புகொள்ள ஒப்புக்கொள்கிறேன்.':'I agree to be contacted about this enquiry.'}</label>
- <CTA type="submit" isLoading={status==='pending'}>{endpoint?(ta?'அழைக்கக் கோருங்கள்':'Request a callback'):(ta?'செய்தியைத் தயாரிக்க':'Prepare enquiry')}</CTA>
- {draft&&<div className="wide"><textarea aria-label="Enquiry draft" readOnly rows="6" value={draft} onFocus={e=>e.target.select()}/><button className="group-link" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setStatus('copied')}catch{setStatus('select')}}}>{ta?'நகலெடு':'Copy message'}</button></div>}
- <p className="wide" role="status">{{sent:'Request sent.',error:'Unable to send. Please try again.',copied:'Copied.',select:'Select the message above and copy it.'}[status]}</p>
+ <CTA type="submit" isDisabled={status==='pending'||status==='sent'} isLoading={status==='pending'}>{endpoint?(ta?'அழைக்கக் கோருங்கள்':'Request a callback'):(ta?'செய்தியைத் தயாரிக்க':'Prepare enquiry')}</CTA>
+ {draft&&<div className="wide"><textarea aria-label="Enquiry draft" readOnly rows="6" value={draft} onFocus={e=>e.target.select()}/><EmailDraft site={foundationPage?'foundation':'org'} draft={draft} ta={ta}/><button className="group-link" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setStatus('copied')}catch{setStatus('select')}}}>{ta?'நகலெடு':'Copy message'}</button></div>}
+ <p className="wide" role="status">{{ready:ta?'செய்தி தயார். மின்னஞ்சல் மூலம் அனுப்பவும்.':'Draft ready. Send it from your email app or copy it to share.',pending:'Sending…',sent:'Request sent.',error:'Unable to send. Please try again.',copied:'Copied.',select:'Select the message above and copy it.'}[status]}</p>
  </form></div></section>
 }

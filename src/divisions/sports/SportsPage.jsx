@@ -1,4 +1,5 @@
-﻿import {Booking,Partnerships} from './SportsServices';
+﻿import {ContactLinks} from '../../contact-links.jsx';
+import {Booking,Partnerships} from './SportsServices';
 import {Training,FamilyForm} from '../../journeys';
 import React,{useEffect,useRef,useState} from 'react';
 import {Button as AstryxButton} from '@astryxdesign/core/Button';
@@ -22,6 +23,7 @@ function Action({children,href,onClick,kind='primary',type='button'}){const cls=
 function EdgeControls({track,label}){function move(direction){const el=track.current;if(!el)return;const card=el.firstElementChild;const gap=parseFloat(getComputedStyle(el).gap)||18;el.scrollBy({left:direction*((card?.getBoundingClientRect().width||el.clientWidth*.85)+gap),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return <div className="sp-edge-controls"><span>SCROLL TO EXPLORE</span><button type="button" onClick={()=>move(-1)} aria-label={'Previous '+label}>←</button><button type="button" onClick={()=>move(1)} aria-label={'Next '+label}>→</button></div>}
 function SiteNav({open,lang,toggleLang}){const [menu,setMenu]=useState(false);return <nav className="sp-nav" aria-label="Sports navigation">
  <a className="sp-brand" href="/" aria-label="NavDev Group home"><span className="sp-monogram" aria-hidden="true">N</span>NavDev Sports</a>
+ <button type="button" className="mobile-lang" lang={lang?'en':'ta'} aria-label={lang?'Switch to English':'தமிழ்'} onClick={()=>{toggleLang();setMenu(false)}}>{lang?'English':'தமிழ்'}</button>
  <button type="button" className="sp-menu" aria-expanded={menu} aria-controls="sports-links" onClick={()=>setMenu(v=>!v)}>{menu?'Close':'Menu'} <span aria-hidden="true">{menu?'×':'☰'}</span></button>
  <div className={'sp-links'+(menu?' sp-menu-open':'')} id="sports-links">
  {[[lang?'பயிற்சி':'Coaching','#training'],[lang?'விளையாட்டு':'Sports','#sports-catalogue'],[lang?'மையங்கள்':'Centres','#sports-centres'],[lang?'மைதானங்கள்':'Venues','#sports-turf'],[lang?'கூட்டாண்மை':'Partner with us','#partnerships']].map(([label,href])=><a key={label} href={href} onClick={()=>setMenu(false)}>{label}</a>)}
@@ -70,7 +72,7 @@ function CentreSection({open}){
  </section></article><Photo name="imgTurfAtBlueHour" alt="A playing field at dusk"/>
  </section></section>
 }
-function Footer({open}){return <footer className="sp-footer" id="sports-contact"><div className="sp-container"><Small>CONTACT NAVDEV SPORTS</Small><h2>Still choosing?</h2><p>Tell us what your child enjoys and which days work for your family.</p><Action kind="cream" onClick={()=>open('enquiry')}>Contact the team ↗</Action><div className="sp-footer-grid"><div><Small>EXPLORE</Small><a href="#sports-about">About</a><a href="#sports-catalogue">Sports catalogue</a><a href="#sports-centres">Centres</a></div><div><Small>ON THE FIELD</Small><a href="#training">Practice sessions</a><a href="#sports-turf">Book a turf or court</a><a href="#partnerships">Partner with us</a></div><div><Small>SUPPORT</Small><button onClick={()=>open('enquiry')}>Contact and enquiry</button><button onClick={()=>open('privacy')}>Privacy and terms</button></div><div><a href="/" className="sp-footer-brand">NavDev Sports</a><Small>A NAVDEV GROUP PROGRAMME</Small><a href="/">Return to NavDev Group ↗</a></div></div></div></footer>}
+function Footer({open}){return <footer className="sp-footer" id="sports-contact"><div className="sp-container"><Small>CONTACT NAVDEV SPORTS</Small><h2>Still choosing?</h2><p>Tell us what your child enjoys and which days work for your family.</p><Action kind="cream" onClick={()=>open('enquiry')}>Contact the team ↗</Action><div className="sp-footer-grid"><div><Small>EXPLORE</Small><a href="#sports-about">About</a><a href="#sports-catalogue">Sports catalogue</a><a href="#sports-centres">Centres</a></div><div><Small>ON THE FIELD</Small><a href="#training">Practice sessions</a><a href="#sports-turf">Book a turf or court</a><a href="#partnerships">Partner with us</a></div><div><Small>SUPPORT</Small><button onClick={()=>open('enquiry')}>Contact and enquiry</button><button onClick={()=>open('privacy')}>Privacy and terms</button></div><div><a href="/" className="sp-footer-brand">NavDev Sports</a><Small>A NAVDEV GROUP PROGRAMME</Small><a href="/">Return to NavDev Group ↗</a></div></div><ContactLinks site="sports"/><small>© {new Date().getFullYear()} NavDev Sports</small></div></footer>}
 
 function DetailDialog({detail,open,close}){const ref=useRef(null);useEffect(()=>{const d=ref.current;if(detail&&!d.open)d.showModal();if(!detail&&d.open)d.close()},[detail]);const kind=detail?.kind,index=detail?.index||0,sport=sports[index];
  let title='',body=null;
@@ -81,9 +83,10 @@ function DetailDialog({detail,open,close}){const ref=useRef(null);useEffect(()=>
  return <dialog ref={ref} className="sp-dialog" onCancel={e=>{e.preventDefault();close()}} onClose={close} onClick={e=>{if(e.target===ref.current)close()}} aria-labelledby="sp-dialog-title"><div className="sp-dialog-inner"><button className="sp-dialog-close" onClick={close} type="button" aria-label="Close dialog">×</button><Small>NavDev Sports</Small><h2 id="sp-dialog-title">{title}</h2>{body}</div></dialog>
 }
 
-export default function SportsPage(){const [detail,setDetail]=useState(null),[spotlight,setSpotlight]=useState(null),[spread,setSpread]=useState(0),[lang,setLang]=useState(false);
+export default function SportsPage(){const [detail,setDetail]=useState(null),[spotlight,setSpotlight]=useState(null),[spread,setSpread]=useState(0),[lang,setLang]=useState(()=>{try{return localStorage.getItem('navdev-language')==='ta'}catch{return false}});
+ useEffect(()=>{try{localStorage.setItem('navdev-language',lang?'ta':'en')}catch{}},[lang]);
  const open=(kind,index=0,extra={})=>{if(kind==='sport'){setSpotlight(index);setSpread(Math.floor(index/2))}setDetail({kind,index,extra})};const close=()=>setDetail(null);
- useEffect(()=>{const old=document.title;document.title='NavDev Sports | Coaching for Children';return()=>{document.title=old}},[]);
+
  useEffect(()=>{const section=document.getElementById(location.hash.slice(1));if(section)requestAnimationFrame(()=>section.scrollIntoView({behavior:'instant'}))},[]);
  return <div className="sports-division"><a className="sp-skip" href="#training">Skip to sports content</a><Hero open={open} selected={spotlight} lang={lang} setLang={setLang}/><main><Training sports={sports} open={open}/><About open={open}/><Catalogue open={open} spread={spread} setSpread={setSpread}/><CentreSection open={open}/><Booking/><Partnerships/></main><Footer open={open}/><DetailDialog detail={detail} open={open} close={close}/></div>
 }

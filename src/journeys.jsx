@@ -1,4 +1,5 @@
-﻿import React,{useState} from 'react';
+﻿import {EmailDraft} from './contact-links.jsx';
+import React,{useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import './journeys.css';
 
@@ -15,8 +16,10 @@ export function FamilyForm({division,options,initial='',area='',prompt='',topics
  React.useEffect(()=>{setDraft('');setState('')},[topics.join('|')]);
  async function submit(e){
   e.preventDefault();
+   if(state==='sending'||state==='sent')return;
   const data={...attribution(),Programme:division,...Object.fromEntries(new FormData(e.currentTarget))};
   if(!endpoint){
+   setState('ready');
    setDraft(Object.entries(data).filter(([k,v])=>v&&!['Source','Campaign','Channel','Consent'].includes(k)).map(([k,v])=>k+' — '+v).join('\n'));
    return;
   }
@@ -32,16 +35,16 @@ export function FamilyForm({division,options,initial='',area='',prompt='',topics
   <label>{division==='Sports'?'Sport':preschool?'Programme':'Course'}
    <select ref={selectRef} name="Interest" defaultValue={initial||'Help me choose'}>{[...new Set([...options,initial,'Help me choose'].filter(Boolean))].map(v=><option key={v}>{v}</option>)}</select>
   </label>
-  <label>Your preferred area<input name="Location" defaultValue={area} placeholder="Town or neighbourhood" required/></label>
-  <label>Your name<input name="Name" autoComplete="name" required/></label>
-  <label>Mobile number<input type="tel" autoComplete="tel" name="Phone" pattern="[+]?[0-9 ]{7,18}" required/></label>
+  <label>Your preferred area<input name="Location" pattern=".*\S.*" defaultValue={area} placeholder="Town or neighbourhood" required/></label>
+  <label>Your name<input name="Name" pattern=".*\S.*" placeholder="Full name" autoComplete="name" required/></label>
+  <label>Mobile number<input type="tel" autoComplete="tel" name="Phone" pattern="[+]?(?:[0-9] *){7,15}" maxLength={22} placeholder="+91 98765 43210" title="Enter 7 to 15 digits, with an optional country code" required/></label>
   {topics.length>0&&<label className="full">Visit checklist<textarea name="Questions" readOnly value={topics.join('\n')} rows={topics.length+1}/></label>}
   <label className="full">{preschool?'Preferred visit day or question':'What would you like to know?'}<textarea name="Message" defaultValue={prompt} rows="2" placeholder="Fees, timings or availability"/></label>
   <label className="full permission"><input type="checkbox" name="Consent" value="Yes" required/>I agree to be contacted about this enquiry.</label>
   {!endpoint&&<small className="full">Prepare a message to share. Nothing is sent automatically.</small>}
   <Button type="submit" className="family-send" variant="primary" isDisabled={state==='sending'||state==='sent'} label={endpoint?'Request a callback':'Prepare enquiry'}/>
-  {draft&&<section className="full"><textarea aria-label="Enquiry draft" readOnly rows="6" value={draft} onFocus={e=>e.target.select()}/><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setState('copied')}catch{setState('select')}}}>Copy message ↗</button></section>}
-  <small role="status" className="full">{{sending:'Sending…',sent:'Enquiry sent.',error:'Unable to send. Please try again.',copied:'Copied.',select:'Select the message to copy it.'}[state]}</small>
+  {draft&&<section className="full"><textarea aria-label="Enquiry draft" readOnly rows="6" value={draft} onFocus={e=>e.target.select()}/><EmailDraft site={division} draft={draft}/><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setState('copied')}catch{setState('select')}}}>Copy message ↗</button></section>}
+  <small role="status" className="full">{{ready:'Draft ready. Send it from your email app or copy it to share.',sending:'Sending…',sent:'Enquiry sent.',error:'Unable to send. Please try again.',copied:'Copied.',select:'Select the message to copy it.'}[state]}</small>
  </form>
 }
 

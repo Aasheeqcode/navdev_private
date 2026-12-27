@@ -90,7 +90,7 @@ body:has(.photo-viewer[open]){overflow:hidden}
   html{scroll-behavior:smooth}
   .navdev-division-shell :is(.ndc-hero-inner,.sp-hero-content,.ps-hero-grid){animation:page-content .7s var(--silk) backwards}
   @keyframes page-content{from{opacity:.25;translate:0 1.2rem}}
-  @view-transition{navigation:auto}
+  /* Cross-document motion is handled by the route loader. */
   ::view-transition-old(root){animation:leave-page .44s ease both}
   ::view-transition-new(root){animation:enter-page .65s var(--silk) both}
   #root :is(.collage-photo,.hero-copy){view-transition-name:none}

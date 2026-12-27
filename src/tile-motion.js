@@ -70,6 +70,9 @@ export function useCarouselTiles(stageRef, active) {
 export function PageMotion() {
   useSiteMotion();
   useLayoutEffect(() => {
+    document.dispatchEvent(new Event('navdev:ready'));
+  }, []);
+  useLayoutEffect(() => {
     const preference = matchMedia(reduced);
     if (preference.matches || !supported() || !window.IntersectionObserver) return;
     const running = new Set();
