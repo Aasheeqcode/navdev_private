@@ -1,0 +1,47 @@
+﻿#root .family-guide{background:var(--guide-paper);color:var(--guide-ink);padding:var(--section-space) var(--page-inset);scroll-margin-top:0}
+#root .guide-layout{display:grid;grid-template-columns:1fr;gap:1.7rem;max-width:var(--content-limit);margin:auto;align-items:stretch}
+#root .guide-layout figure{position:relative;margin:0;overflow:hidden;aspect-ratio:1.72;border-radius:60px 15px 15px 15px}
+@media(min-width:761px){
+ #root .guide-layout{grid-template-columns:1fr 1.15fr;gap:6vw}
+ #root .guide-layout figure{aspect-ratio:auto;border-radius:48% 48% 22px 22px}
+ #root .guide-sports figure{border-radius:20px 100px 20px 20px}
+}
+#root .guide-layout img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#root .guide-body{font:400 var(--text-body)/1.5 var(--body-font,system-ui);align-self:center}
+#root .guide-body small{display:block;color:var(--guide-accent);font:700 .76rem/1.4 system-ui;text-transform:uppercase;letter-spacing:.13em}
+#root .guide-body h2{color:inherit;margin:.8rem 0 1rem;font:500 var(--text-title)/1.03 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+#root .guide-sports h2{font:800 clamp(2.3rem,4vw,4rem)/1.02 system-ui;letter-spacing:-.05em}
+#root .guide-body p{font:inherit;color:inherit;margin:0 0 1.35rem}
+#root .guide-option,#root .guide-ask,#root a.quick-family{display:flex;align-items:center;gap:var(--space-4);cursor:pointer;border:0;text-align:left;letter-spacing:normal}
+#root .guide-option{justify-content:space-between;background:none;width:100%;padding:.85rem 0;color:inherit;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);font:inherit;font-size:.96rem}
+#root .guide-option strong{display:block;font-size:1.08rem;color:inherit}
+#root .guide-option i{display:grid;place-items:center;border:1px solid;border-radius:50%;width:30px;height:30px;flex:none;font:500 1.3rem system-ui}
+#root .guide-option[aria-pressed=true] i,#root .guide-ask{background:var(--guide-accent);color:var(--guide-paper);border-color:var(--guide-accent)}
+#root .guide-option:is(:hover,[aria-pressed=true]) strong{color:var(--guide-accent)}
+#root .guide-ask,#root a.quick-family{border-radius:var(--radius-pill);padding:.9rem 1.35rem;font:650 .98rem/1.3 system-ui;text-decoration:none;margin-top:1rem}
+#root .quick-family{display:none!important}
+#root :is(.guide-option,.guide-ask,.quick-family,input,textarea,select):focus-visible{outline:3px solid #bb851f;outline-offset:4px}
+#root form :is(p,small)[role=status]:not(:empty){padding:.7em 1em;border-inline-start:3px solid currentColor;background:color-mix(in srgb,currentColor 6%,transparent);font-size:1rem;line-height:1.55}
+@media(max-width:760px){
+ #root:not(:has(dialog[open],:is(.menu-toggle,.mobile-programmes,.ndc-menu,.ps-menu-toggle,.sp-menu)[aria-expanded=true],input:focus,textarea:focus,select:focus)) a.quick-family{display:flex!important;position:fixed;z-index:45;right:4vw;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--shortcut-bg);color:var(--shortcut-fg);box-shadow:0 5px 25px #10234935;border:1px solid #ffffff50;max-width:92vw;font-size:.9rem}
+ #root a.quick-family span{color:var(--shortcut-highlight)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #root .guide-option i,#root .guide-ask,#root .guide-layout img{transition:transform .45s var(--ease-out),background-color var(--control-speed),color var(--control-speed)}
+ #root .guide-option:hover i{transform:rotate(-10deg)}
+ #root .guide-ask:hover{transform:translateY(-3px)}
+ #root .guide-layout:has([aria-pressed=true]) img{transform:scale(1.045)}
+ #root a.quick-family,#root form :is(p,small)[role=status]:not(:empty){animation:family-in .32s ease-out both}
+ @keyframes family-in{from{opacity:0;translate:0 8px}}
+}
+#root #match .match-question{margin:.85rem 0 .6rem;font-weight:650;line-height:1.45;color:#203b76}
+#root :is(#ps-day,#visit-plan,#lesson,#class-courses,#training,#help){scroll-margin-top:0}
+#root :is(.gallery-cards,.photo-viewer figure){touch-action:pan-y pinch-zoom}
+#root .guide-layout figure{background:linear-gradient(135deg,#c5a68066,#99775222)}
+@media(prefers-reduced-motion:no-preference){
+ #root .photo-viewer[open] figure{animation:family-in .35s ease both}
+ @supports (animation-timeline:view()){
+  #root .guide-layout figure{animation:guide-open linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  @keyframes guide-open{from{clip-path:inset(5% 8% 0 round 28px)}to{clip-path:inset(0 round 0)}}
+ }
+}

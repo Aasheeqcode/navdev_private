@@ -1,5 +1,5 @@
 /* Scoped NavDev Sports, Figma Sports home 164:3. Existing brand tokens and fonts. */
-.sports-division{--sp-white:#f8f7f2;--sp-card:#fcf9f0;--sp-copy:#404e69;--sp-rule:#d7cbb0;--sp-blue-soft:#bdc9f1;--sp-map:#e5eaf3;--sp-shadow:#03081466;--sp-pad:clamp(20px,5vw,72px);background:var(--cream);color:var(--navy);font-family:var(--body-font);line-height:1.5;min-width:0;overflow:hidden}
+.sports-division{background:var(--cream);color:var(--navy);font-family:var(--body-font);line-height:1.5;min-width:0;overflow:hidden}
 .sports-division *{box-sizing:border-box}
 .sports-division h1,.sports-division h2,.sports-division h3{font-family:var(--display);font-weight:600;font-variation-settings:"SOFT" 0,"WONK" 1;letter-spacing:-.03em;line-height:1.1;max-width:none}
 .sports-division h2{font-size:clamp(34px,3.62vw,52px)}

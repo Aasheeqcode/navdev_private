@@ -1,0 +1,125 @@
+﻿/* NavDev shared scales. Division-specific palettes remain scoped. */
+:root {
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --section-space: clamp(3rem, 7vw, 7rem);
+  --page-inset: 5%;
+  --content-limit: 1240px;
+  --text-body: 1rem;
+  --text-title: clamp(2.25rem, 4vw, 4rem);
+  --radius-pill: 999px;
+  --control-target: 44px;
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --control-speed: .25s;
+  --guide-accent: #263e8b;
+  --guide-paper: #f5f1e7;
+  --guide-ink: #122649;
+  --shortcut-bg: #132849;
+  --shortcut-fg: #fff7e6;
+  --shortcut-highlight: #ffd477;
+  --body-font: "Inter Variable",Inter,Arial,sans-serif;
+  --navy: #0b1b3f;
+  --royal: #2748d9;
+  --cream: #f5efe0;
+  --sand: #e6dcc4;
+  --ink: #0d0d0f;
+  --accent-soft: #a5baff;
+  --focus: #e6b95d;
+  --nav-surface: #14213e;
+  --paper: #fbf7ec;
+  --muted-on-dark: #d3d9e8;
+  --body-ink: #34343c;
+  --royal-hover: #365aff;
+  --surface-translucent: #ffffff0f;
+  --cream-a38: #f5efe038;
+  --cream-aaa: #f5efe0aa;
+  --tone-c1cbdd: #c1cbdd;
+  --cream-a15: #f5efe015;
+  --tone-ffffff06: #ffffff06;
+  --tone-bac6e1: #bac6e1;
+  --tone-0004: #0004;
+  --navy-ae0: #0b1b3fe0;
+  --tone-ddd9cd: #ddd9cd;
+  --cream-aae: #f5efe0ae;
+  --tone-e6e5df: #e6e5df;
+  --cream-a4d: #f5efe04d;
+  --tone-c2c8d4: #c2c8d4;
+  --cream-a7a: #f5efe07a;
+  --navy-a20: #0b1b3f20;
+  --navy-ac7: #0b1b3fc7;
+  --cream-a1c: #f5efe01c;
+  --navy-a26: #0b1b3f26;
+  --royal-a29: #2748d929;
+  --tone-e2e5ef: #e2e5ef;
+  --cream-a39: #f5efe039;
+  --tone-07112ce0: #07112ce0;
+  --tone-203150: #203150;
+  --tone-fff: #fff;
+  --navy-ac9: #0b1b3fc9;
+  --tone-0a1a4040: #0a1a4040;
+  --navy-a44: #0b1b3f44;
+  --tone-173dbf: #173dbf;
+  --tone-dce0eb: #dce0eb;
+  --tone-49516a: #49516a;
+  --tone-d7deec: #d7deec;
+  --cream-a56: #f5efe056;
+  --tone-667baa: #667baa;
+  --tone-ffffff70: #ffffff70;
+  --cream-a40: #f5efe040;
+  --tone-e1e6f5: #e1e6f5;
+  --navy-a30: #0b1b3f30;
+  --tone-393d48: #393d48;
+  --navy-a48: #0b1b3f48;
+  --tone-ddd8ce: #ddd8ce;
+  --cream-a33: #f5efe033;
+  --gutter: clamp(24px,6.667vw,96px);
+  --display: "Fraunces Variable",Georgia,serif;
+}
+
+.class-division {
+  --ndc-navy: #071b36;
+  --ndc-gold: #d6ae55;
+  --ndc-white: #fff;
+  --ndc-paper: #f8f7f2;
+  --ndc-warm: #f8efd8;
+  --ndc-ink: #17191d;
+  --ndc-muted: #686f7a;
+  --ndc-line: #e2e3e5;
+  --ndc-display: var(--display,"Fraunces Variable",Georgia,serif);
+  --ndc-body: var(--body-font,"Inter Variable",Arial,sans-serif);
+}
+
+.sports-division {
+  --sp-white: #f8f7f2;
+  --sp-card: #fcf9f0;
+  --sp-copy: #404e69;
+  --sp-rule: #d7cbb0;
+  --sp-blue-soft: #bdc9f1;
+  --sp-map: #e5eaf3;
+  --sp-shadow: #03081466;
+  --sp-pad: clamp(20px,5vw,72px);
+  --guide-accent: #cef176;
+  --guide-paper: #123d32;
+  --guide-ink: #fff9eb;
+}
+
+.preschool-division {
+  --ps-paper: #fbf8f0;
+  --ps-white: #fffdf8;
+  --ps-main: #fcfaf5;
+  --ps-muted: #455473;
+  --ps-card-text: #354461;
+  --ps-lilac: #e8ecff;
+  --ps-pale-lilac: #f0efff;
+  --ps-coral: #fee5dc;
+  --ps-lime: #e9f3bd;
+  --ps-pink: #f5e7f9;
+  --ps-butter: #ffe7b6;
+  --ps-bright: #e7f78f;
+  --ps-line: #d5d6df;
+  --ps-muted-line: #0b1b3f2e;
+}
+

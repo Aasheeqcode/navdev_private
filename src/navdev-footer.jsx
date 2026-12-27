@@ -1,4 +1,5 @@
-﻿import {ContactLinks} from './contact-links.jsx';
+﻿import {Copyright} from './system/ui.jsx';
+import {ContactLinks} from './contact-links.jsx';
 import React from 'react';
 
 const programmes=[['Class','/class'],['Preschool','/preschool'],['Sports','/sports'],['Foundation','/foundation']];
@@ -17,7 +18,7 @@ export function NavDevFooter({site}){
         <svg viewBox="0 0 1200 252" role="presentation" focusable="false"><text x="1" y="211" textLength="1198" lengthAdjust="spacingAndGlyphs">NavDev</text></svg>
       </a>
       <div className="footer-legal">
-        <span>© {new Date().getFullYear()} NavDev. All rights reserved.</span>
+        <span><Copyright/></span>
         <a href="/#faq">FAQs</a>
         <a className="footer-top" href={site==="foundation"?"#giving":"#home"}>Back to top <span aria-hidden="true">↑</span></a>
       </div>

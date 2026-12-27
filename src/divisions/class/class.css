@@ -1,5 +1,5 @@
 /* NavDev Class, Figma 46:25 — responsive layout with division-specific tokens. */
-.class-division{--ndc-navy:#071b36;--ndc-gold:#d6ae55;--ndc-white:#fff;--ndc-paper:#f8f7f2;--ndc-warm:#f8efd8;--ndc-ink:#17191d;--ndc-muted:#686f7a;--ndc-line:#e2e3e5;--ndc-display:var(--display,"Fraunces Variable",Georgia,serif);--ndc-body:var(--body-font,"Inter Variable",Arial,sans-serif);background:var(--ndc-paper);color:var(--ndc-navy);font-family:var(--ndc-body);line-height:1.55;min-width:0}
+.class-division{background:var(--ndc-paper);color:var(--ndc-navy);font-family:var(--ndc-body);line-height:1.55;min-width:0}
 .class-division *{box-sizing:border-box}
 .class-division h1,.class-division h2{font-family:var(--ndc-display);font-variation-settings:"SOFT" 0,"WONK" 1;font-weight:600;letter-spacing:-.035em;line-height:1.18;max-width:none}
 .class-division h3{font-family:var(--ndc-body);font-weight:650;letter-spacing:-.02em;line-height:1.3}

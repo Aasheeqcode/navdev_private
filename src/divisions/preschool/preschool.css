@@ -1,8 +1,5 @@
 /* Responsive implementation of Figma 210:2, scoped to NavDev Preschool. */
-.preschool-division{
- --ps-paper:#fbf8f0;--ps-white:#fffdf8;--ps-main:#fcfaf5;--ps-muted:#455473;--ps-card-text:#354461;
- --ps-lilac:#e8ecff;--ps-pale-lilac:#f0efff;--ps-coral:#fee5dc;--ps-lime:#e9f3bd;--ps-pink:#f5e7f9;--ps-butter:#ffe7b6;--ps-bright:#e7f78f;--ps-line:#d5d6df;--ps-muted-line:#0b1b3f2e;
- position:relative;background:var(--ps-main);color:var(--navy);font-family:var(--body-font);line-height:1.5;min-height:100vh;overflow-x:clip;color-scheme:light
+.preschool-division{position:relative;background:var(--ps-main);color:var(--navy);font-family:var(--body-font);line-height:1.5;min-height:100vh;overflow-x:clip;color-scheme:light
 }
 .preschool-division *{box-sizing:border-box}
 .preschool-division :is(h1,h2,h3,.ps-brand strong){font-family:var(--display);font-weight:600;font-variation-settings:"SOFT" 0,"WONK" 1;letter-spacing:-.035em;color:inherit;margin:0;max-width:none}

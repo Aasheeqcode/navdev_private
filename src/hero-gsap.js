@@ -1,4 +1,4 @@
-import {useEffect,useRef} from 'react';
+﻿import {useEffect,useRef,useImperativeHandle} from 'react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {Draggable} from 'gsap/Draggable';
@@ -97,4 +97,11 @@ export function useHeroCollage(canvasRef,active,touchExplore,onExplore){
     return ()=>mm.revert();
   },[canvasRef,active]);
   return {reset:()=>controls.current.reset?.(),pan:(x,y)=>controls.current.pan?.(x,y)};
+}
+
+// React 19 passes ref as a prop. The collage remains visible while GSAP loads.
+export default function HeroMotion({ref,canvas,active,touchExplore,onExplore}){
+ const controls=useHeroCollage(canvas,active,touchExplore,onExplore);
+ useImperativeHandle(ref,()=>controls,[controls]);
+ return null;
 }

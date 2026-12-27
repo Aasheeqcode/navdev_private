@@ -1,0 +1,20 @@
+﻿/* These high-specificity rules apply to shared controls across all themes. */
+#root :is(a,button,summary,[tabindex="0"]):focus-visible {
+ outline: 3px solid var(--focus);
+ outline-offset: 3px;
+ box-shadow: 0 0 0 3px var(--navy);
+}
+#root :is(.guide-ask,.gallery-controls button,.mobile-slide-arrow,.menu-toggle,.sp-menu,.ps-menu-toggle,.ndc-menu) {
+ min-height: var(--control-target);
+ min-width: var(--control-target);
+}
+@media (prefers-reduced-motion:reduce) {
+ html:root, #root, #root *, #root *::before, #root *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+ }
+}

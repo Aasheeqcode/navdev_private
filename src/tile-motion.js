@@ -71,6 +71,12 @@ export function PageMotion() {
   useSiteMotion();
   useLayoutEffect(() => {
     document.dispatchEvent(new Event('navdev:ready'));
+    // The browser may try to resolve fragments before the lazy page mounts.
+    if (!location.hash) return;
+    const target=document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const frame=requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}));
+    return ()=>cancelAnimationFrame(frame);
   }, []);
   useLayoutEffect(() => {
     const preference = matchMedia(reduced);

@@ -1,50 +1,28 @@
-﻿import {EmailDraft} from './contact-links.jsx';
+﻿import {Photo as ResponsivePhoto} from './system/Photo.jsx';
+import {ContactFields,Consent,EnquiryResult,useEnquiry} from './system/enquiry.jsx';
 import React,{useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import './journeys.css';
 
-export function attribution(){
- const params=new URLSearchParams(location.search);
- return {Source:location.pathname,Campaign:params.get('utm_campaign')||'',Channel:params.get('utm_source')||''};
-}
 export function FamilyForm({division,options,initial='',area='',prompt='',topics=[]}){
- const [draft,setDraft]=useState(''),[state,setState]=useState('');
- const endpoint=import.meta.env.VITE_ENQUIRY_ENDPOINT;
+ const form=useEnquiry(division,JSON.stringify([initial,topics]));
+ const {endpoint,status}=form;
  const preschool=division==='Preschool';
  const selectRef=React.useRef(null);
- React.useEffect(()=>{selectRef.current.value=initial||'Help me choose';setDraft('');setState('')},[initial]);
- React.useEffect(()=>{setDraft('');setState('')},[topics.join('|')]);
- async function submit(e){
-  e.preventDefault();
-   if(state==='sending'||state==='sent')return;
-  const data={...attribution(),Programme:division,...Object.fromEntries(new FormData(e.currentTarget))};
-  if(!endpoint){
-   setState('ready');
-   setDraft(Object.entries(data).filter(([k,v])=>v&&!['Source','Campaign','Channel','Consent'].includes(k)).map(([k,v])=>k+' — '+v).join('\n'));
-   return;
-  }
-  setState('sending');
-  try{
-   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-   if(!res.ok||res.headers.get('content-type')?.includes('text/html'))throw Error();
-   setState('sent');
-  }catch{setState('error')}
- }
- return <form className={'family-form '+(preschool?'ps-form':'')} onSubmit={submit} onChange={()=>{setState('');setDraft('')}}>
+ React.useEffect(()=>{selectRef.current.value=initial||'Help me choose'},[initial]);
+ return <form className={'family-form '+(preschool?'ps-form':'')} {...form.formProps}>
   {preschool&&<h3>Plan a preschool visit</h3>}
   <label>{division==='Sports'?'Sport':preschool?'Programme':'Course'}
    <select ref={selectRef} name="Interest" defaultValue={initial||'Help me choose'}>{[...new Set([...options,initial,'Help me choose'].filter(Boolean))].map(v=><option key={v}>{v}</option>)}</select>
   </label>
   <label>Your preferred area<input name="Location" pattern=".*\S.*" defaultValue={area} placeholder="Town or neighbourhood" required/></label>
-  <label>Your name<input name="Name" pattern=".*\S.*" placeholder="Full name" autoComplete="name" required/></label>
-  <label>Mobile number<input type="tel" autoComplete="tel" name="Phone" pattern="[+]?(?:[0-9] *){7,15}" maxLength={22} placeholder="+91 98765 43210" title="Enter 7 to 15 digits, with an optional country code" required/></label>
+  <ContactFields/>
   {topics.length>0&&<label className="full">Visit checklist<textarea name="Questions" readOnly value={topics.join('\n')} rows={topics.length+1}/></label>}
   <label className="full">{preschool?'Preferred visit day or question':'What would you like to know?'}<textarea name="Message" defaultValue={prompt} rows="2" placeholder="Fees, timings or availability"/></label>
-  <label className="full permission"><input type="checkbox" name="Consent" value="Yes" required/>I agree to be contacted about this enquiry.</label>
+  <Consent/>
   {!endpoint&&<small className="full">Prepare a message to share. Nothing is sent automatically.</small>}
-  <Button type="submit" className="family-send" variant="primary" isDisabled={state==='sending'||state==='sent'} label={endpoint?'Request a callback':'Prepare enquiry'}/>
-  {draft&&<section className="full"><textarea aria-label="Enquiry draft" readOnly rows="6" value={draft} onFocus={e=>e.target.select()}/><EmailDraft site={division} draft={draft}/><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setState('copied')}catch{setState('select')}}}>Copy message ↗</button></section>}
-  <small role="status" className="full">{{ready:'Draft ready. Send it from your email app or copy it to share.',sending:'Sending…',sent:'Enquiry sent.',error:'Unable to send. Please try again.',copied:'Copied.',select:'Select the message to copy it.'}[state]}</small>
+  <Button type="submit" className="family-send" variant="primary" isDisabled={status==='pending'||status==='sent'} label={endpoint?'Request a callback':'Prepare enquiry'}/>
+  <EnquiryResult form={form} site={division}/>
  </form>
 }
 
@@ -74,7 +52,7 @@ const visit=[
 ];
 export function VisitPlan({topics,setTopics}){
  return <section className="visit-plan" id="visit-plan"><section className="journey-grid">
- <article className="visit-picture"><img loading="lazy" src="/assets/imgCollageSchoolCircleTime.webp" alt="Children together at circle time"/><span aria-hidden="true">✿</span></article>
+ <article className="visit-picture"><ResponsivePhoto loading="lazy" src="/assets/imgCollageSchoolCircleTime.webp" alt="Children together at circle time"/><span aria-hidden="true">✿</span></article>
  <article><small>For your first visit</small><h2>What’s on <em>your mind?</em></h2><p>Choose the questions you’d like to take along. We’ll add them to your visit enquiry.</p>
  {visit.map(([name,text])=><button key={name} aria-pressed={topics.includes(text)} onClick={()=>setTopics(old=>old.includes(text)?old.filter(x=>x!==text):[...old,text])}><strong>{name}</strong>{text}<span aria-hidden="true">{topics.includes(text)?'✓':'+'}</span></button>)}
  <a href="#ps-visit" className="journey-link">Plan my visit {topics.length? '('+topics.length+')':''} ↗</a></article>
@@ -95,6 +73,6 @@ export function Training({sports,open}){
   <nav aria-label="Compare sports">{sports.map((s,n)=><button key={s.name} onClick={()=>select(n)} aria-pressed={i===n}>{s.name}</button>)}</nav>
   <section key={i} aria-live="polite"><h3>{title}</h3><p>{drill}</p><p><strong>What to look for</strong><br/>{goal}</p>
   <button className="journey-link" onClick={()=>open('enquiry',0,{sport:sport.name})}>Ask about {sport.name.toLowerCase()} training ↗</button></section></article>
-  <figure key={sport.name}><img loading="lazy" src={'/assets/sports/'+sport.photo+'.webp'} alt={sport.name}/><figcaption>{skill}</figcaption></figure>
+  <figure key={sport.name}><ResponsivePhoto loading="lazy" src={'/assets/sports/'+sport.photo+'.webp'} alt={sport.name}/><figcaption>{skill}</figcaption></figure>
  </section></section>
 }
