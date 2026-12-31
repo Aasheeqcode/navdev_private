@@ -3,7 +3,7 @@ import {ContactFields,Consent,EnquiryResult,useEnquiry} from './system/enquiry.j
 import {CTA,Modal,MenuToggle} from './system/ui.jsx';
 import React,{useState,useEffect,useRef} from 'react';
 import {asset,programmes,branches,gallery,news} from './content';
-import {divisionHref} from './division-routes';
+import {divisionHref,divisionLink} from './division-routes';
 
 export const foundationPage=location.pathname.replace(/\/$/,'')==='/foundation';
 const home=foundationPage?'/':'';
@@ -40,14 +40,14 @@ export function GroupNav({ta,toggle}){
  {togglePanel('divisions',ta?'பிரிவுகள்':'Programmes')}
  <div id="divisions" className="nav-pop" hidden={panel!=='divisions'}>
  <input type="search" aria-label={ta?'பிரிவைத் தேடுங்கள்':'Search programmes'} placeholder={ta?'பாடம் அல்லது விளையாட்டு':'Search by subject or sport'} value={query} onChange={e=>search(e.target.value)}/>
- {shown.map(({id,photo,i})=><a href={divisionHref[id]} key={id}>{picture(photo)}<strong>{labels[i]}</strong><small>{ta?['பாடங்கள் மற்றும் திறன்கள்','ஆரம்பக் கல்வி','பயிற்சி','கல்வி உதவி'][i]:paths[i]}</small></a>)}
+ {shown.map(({id,photo,i})=><a {...divisionLink(divisionHref[id])} key={id}>{picture(photo)}<strong>{labels[i]}</strong><small>{ta?['பாடங்கள் மற்றும் திறன்கள்','ஆரம்பக் கல்வி','பயிற்சி','கல்வி உதவி'][i]:paths[i]}</small></a>)}
  {!shown.length&&<p role="status">{ta?'பொருத்தம் இல்லை':'No match yet. Try the programme finder.'}</p>}
  <a href={home+'#match'}>{ta?'எது பொருத்தம்?':'Help me choose'} ↗</a></div>
  <a href={home+'#locations'}>{ta?'மையங்கள்':'Centres'}</a>
  {togglePanel('community',ta?'சமூகம்':'Community')}
  <div id="community" className="nav-pop" hidden={panel!=='community'}>
  {Object.entries({life:'Life at NavDev',stories:'Parent stories',news:'News & events',faq:'FAQs'}).map(([key,label])=><a key={key} href={home+'#'+key}>{ta?({life:'நவ்தேவ் வாழ்க்கை',stories:'பெற்றோர் அனுபவங்கள்',news:'செய்திகள்',faq:'கேள்விகள்'})[key]:label}</a>)}
- <a href="/foundation#help">{ta?'கல்வி உதவி':'Support & giving'} ↗</a></div>
+ <a {...divisionLink('/foundation#help')}>{ta?'கல்வி உதவி':'Support & giving'} ↗</a></div>
  <a className="mobile-contact" href="#contact">{ta?'தொடர்பு':'Enquire now'} ↗</a>
  <button className="desktop-lang" onClick={toggle} lang={ta?'en':'ta'}>{ta?'English':'தமிழ்'}</button></div>
  <CTA className="nav-trial" href="#contact">{ta?'தொடர்பு':'Enquire now'}</CTA>
@@ -107,7 +107,7 @@ export function Match({ta,enquire}){
  const value=step===1?i:o;
  return <button key={o} aria-pressed={answers[step]===value} onClick={()=>{change[step](value);go(step+1)}}><span>{o}</span><span aria-hidden="true">↗</span></button>})}</div>:
  <><p className="match-question">{question}</p><p>{ta?'வயதுத் தகுதி, இடம் மற்றும் நேரத்தை மையத்துடன் உறுதி செய்யவும்.':('Check age eligibility and availability '+(cities.includes(city)?'in '+city:'near you')+'.')}</p>
- <div className="actions"><CTA href={divisionHref[choice.id]+firstSteps[0]}>{firstSteps[ta?2:1]}</CTA>
+ <div className="actions"><CTA {...divisionLink(divisionHref[choice.id]+firstSteps[0])}>{firstSteps[ta?2:1]}</CTA>
  <button className="group-link" onClick={()=>enquire(choice.label,{age,city:cities.includes(city)?city:'',questions:question})}>{ta?'விசாரிக்க':'Ask the team'} ↗</button></div></>}
  {step>0&&<button className="back" onClick={()=>go(step-1)}>← {ta?'பின்செல்':'Back'}</button>}
  </div></div></section>
@@ -187,8 +187,8 @@ export function Foundation({ta,enquire}){
  <div className="wrap"><p className="overline">NavDev Foundation</p>
  {React.createElement(foundationPage?'h1':'h2',null,ta?'திறமை எங்கும் உள்ளது. வாய்ப்பும் அப்படியே இருக்கட்டும்.':<>Talent is everywhere.<br/><em>Opportunity should be too.</em></>)}
  <p>{ta?'கல்வி உதவித்தொகை, சீருடை மற்றும் கற்றல் பொருட்கள் மூலம் குழந்தைகளுக்கு உதவுங்கள்.':'A uniform, a school kit or help with fees can keep a child learning. Discover how to get support or take part.'}</p>
- <div className="actions"><CTA href={foundationPage?'#help':'/foundation'}>{ta?'மேலும் அறிய':foundationPage?'How to help':'Meet the Foundation'}</CTA>
- {!foundationPage&&<a className="group-link" href="/foundation#volunteer">{ta?'தன்னார்வலர்':'Volunteer'} ↗</a>}</div></div>
+ <div className="actions"><CTA {...divisionLink(foundationPage?'#help':'/foundation')}>{ta?'மேலும் அறிய':foundationPage?'How to help':'Meet the Foundation'}</CTA>
+ {!foundationPage&&<a className="group-link" {...divisionLink('/foundation#volunteer')}>{ta?'தன்னார்வலர்':'Volunteer'} ↗</a>}</div></div>
  </section>
 
  </>

@@ -1,4 +1,5 @@
-﻿import {Copyright} from './system/ui.jsx';
+﻿import {divisionLink} from './division-routes.jsx';
+import {Copyright} from './system/ui.jsx';
 import {ContactLinks} from './contact-links.jsx';
 import React from 'react';
 
@@ -10,7 +11,7 @@ export function NavDevFooter({site}){
     <div className="footer-inner">
       <div className="footer-lead">
         <h2>Learning, play and<br className="footer-break"/> support for families.</h2>
-        <nav aria-label="Footer programmes"><ul>{programmes.map(([label,href])=><li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
+        <nav aria-label="Footer programmes"><ul>{programmes.map(([label,href])=><li key={href}><a {...divisionLink(href)}>{label}</a></li>)}</ul></nav>
         <nav aria-label="Footer information"><ul>{more.map(([label,href])=><li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
       </div>
       <ContactLinks site={site}/>

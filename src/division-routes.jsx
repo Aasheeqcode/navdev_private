@@ -6,6 +6,13 @@ const routes={
   '/sports':{id:'sports',title:'NavDev Sports',description:'Explore coaching and sports programmes at NavDev Sports.',load:pageModules['./divisions/sports/SportsPage.jsx']},
 };
 export const divisionHref={class:'/class',school:'/preschool',sports:'/sports',foundation:'/foundation'};
+// Keep the starting page available when visitors explore a different division.
+export function divisionLink(href){
+ const path=href.split(/[?#]/)[0];
+ if(!Object.values(divisionHref).includes(path)||path===location.pathname.replace(/\/+$/,''))return {href};
+ return {href,target:'_blank',rel:'noopener',title:'Opens in a new tab'};
+}
+
 export function divisionRoute(){
   const path=location.pathname.replace(/\/+$/,'')||'/';
   const route=routes[path==='/school'?'/preschool':path];

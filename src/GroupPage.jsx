@@ -6,7 +6,7 @@ import {slides,tamilSlides,layouts} from './hero-content.js';
 import {useSectionMotion} from './motion.jsx';
 import {useCarouselTiles,revealTiles} from './tile-motion.js';
 import {useOpeningIntro} from './opening-intro.js';
-import {divisionHref} from './division-routes.jsx';
+import {divisionHref,divisionLink} from './division-routes.jsx';
 import './hero-collage.css';
 import './hero-world.css';
 import './programme-finder.css';
@@ -81,7 +81,7 @@ function Hero({ta}){
   <p className="overline">{active===0?'NavDev Group':'NavDev '+selected.label}</p>
   <h1>{ta?tamilSlides[active][0]:selected.title}{!active&&<em>{ta?tamilSlides[0][1]:selected.line}</em>}</h1>
   <p className="hero-desc">{ta?tamilSlides[active][2]:selected.desc}</p>
-  <div className="actions"><Button href={active?divisionHref[selected.id]:'#match'}>{ta?'மேலும் அறிய':(active?'Explore '+selected.label:'Find a programme')}</Button>
+  <div className="actions"><Button {...divisionLink(active?divisionHref[selected.id]:'#match')}>{ta?'மேலும் அறிய':(active?'Explore '+selected.label:'Find a programme')}</Button>
   <a href="#locations" className="group-link">{ta?'மையங்கள்':'Find a centre'} ↗</a></div>
  </div>
  <div className="hero-footer"><button className="mobile-slide-arrow" aria-label="Previous slide" onClick={()=>navigate(-1)}><Arrow direction="left"/></button><div className="programme-switch" aria-label="Select collage programme" role="group">
@@ -218,7 +218,7 @@ function Programmes({ta,enquire}){
             <p>{info.detail}</p>
           </div>
           <div className="finder-actions">
-            {route&&<Button href={route}>{info.link}</Button>}
+            {route&&<Button {...divisionLink(route)}>{info.link}</Button>}
             <Button variant={route?'secondary':'primary'} className={route?'finder-secondary':''}
               onClick={()=>enquire(item.label)}>{ta?'விசாரிக்க':'Enquire now'}</Button>
           </div>
